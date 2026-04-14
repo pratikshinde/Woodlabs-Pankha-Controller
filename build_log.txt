@@ -1,0 +1,530 @@
+﻿Executing action: all (aliases: build)
+Running ninja in directory C:\Users\ProEmbSys\esp\TVM_Pankha_Controller_01-APR-2026\build
+Executing "ninja all"...
+[1/13] Performing build step for 'bootloader'
+
+[1/1] C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Users\ProEmbSys\esp\TVM_Pankha_Controller_01-APR-2026\build\bootloader\esp-idf\esptool_py && C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe C:/Espressif/frameworks/esp-idf-v5.5.1/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x1000 C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/build/bootloader/bootloader.bin"
+
+
+Bootloader binary size 0x6680 bytes. 0x980 bytes (8%) free.
+
+
+
+[2/13] No install step for 'bootloader'
+
+[3/13] Completed 'bootloader'
+
+[4/13] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/main.c.obj
+
+FAILED: esp-idf/main/CMakeFiles/__idf_main.dir/main.c.obj 
+
+ccache C:\Espressif\tools\xtensa-esp-elf\esp-14.2.0_20241119\xtensa-esp-elf\bin\xtensa-esp32-elf-gcc.exe -DESP_PLATFORM -DIDF_VER=\"v5.5.1\" -DMBEDTLS_CONFIG_FILE=\"mbedtls/esp_config.h\" -DSOC_MMU_PAGE_SIZE=CONFIG_MMU_PAGE_SIZE -DSOC_XTAL_FREQ_MHZ=CONFIG_XTAL_FREQ -DUNITY_INCLUDE_CONFIG_H -D_GLIBCXX_HAVE_POSIX_SEMAPHORE -D_GLIBCXX_USE_POSIX_SEMAPHORE -D_GNU_SOURCE -D_POSIX_READER_WRITER_LOCKS -IC:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/build/config -IC:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/newlib/platform_include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/freertos/config/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/freertos/config/include/freertos -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/freertos/config/xtensa/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/freertos/FreeRTOS-Kernel/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/freertos/FreeRTOS-Kernel/portable/xtensa/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/freertos/esp_additions/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_hw_support/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_hw_support/include/soc -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_hw_support/include/soc/esp32 -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_hw_support/dma/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_hw_support/ldo/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_hw_support/debug_probe/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_hw_support/mspi_timing_tuning/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_hw_support/mspi_timing_tuning/tuning_scheme_impl/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_hw_support/power_supply/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_hw_support/port/esp32/. -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_hw_support/port/esp32/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/heap/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/heap/tlsf -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/soc/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/soc/esp32 -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/soc/esp32/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/soc/esp32/register -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/hal/platform_port/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/hal/esp32/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/hal/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_rom/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_rom/esp32/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_rom/esp32/include/esp32 -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_rom/esp32 -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_common/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_system/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_system/port/soc -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_system/port/include/private -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/xtensa/esp32/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/xtensa/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/xtensa/deprecated_include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/lwip/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/lwip/include/apps -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/lwip/include/apps/sntp -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/lwip/lwip/src/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/lwip/port/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/lwip/port/freertos/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/lwip/port/esp32xx/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/lwip/port/esp32xx/include/arch -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/lwip/port/esp32xx/include/sys -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_gpio/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_pm/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/mbedtls/port/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/mbedtls/mbedtls/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/mbedtls/mbedtls/library -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/mbedtls/esp_crt_bundle/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/mbedtls/mbedtls/3rdparty/everest/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/mbedtls/mbedtls/3rdparty/p256-m -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/mbedtls/mbedtls/3rdparty/p256-m/p256-m -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_app_format/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_bootloader_format/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/app_update/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/bootloader_support/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/bootloader_support/bootloader_flash/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_partition/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/efuse/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/efuse/esp32/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_mm/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/spi_flash/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_security/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/pthread/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_timer/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_gptimer/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_ringbuf/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_uart/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/vfs/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/app_trace/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_event/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/nvs_flash/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_phy/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_phy/esp32/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_usb_serial_jtag/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_vfs_console/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_netif/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/wpa_supplicant/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/wpa_supplicant/port/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/wpa_supplicant/esp_supplicant/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_coex/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_wifi/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_wifi/include/local -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_wifi/wifi_apps/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_wifi/wifi_apps/nan_app/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_spi/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_gdbstub/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/unity/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/unity/unity/src -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/cmock/CMock/src -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/console -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_pcnt/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_mcpwm/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_ana_cmpr/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_i2s/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/sdmmc/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_sdmmc/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_sdspi/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_sdio/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_dac/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_bitscrambler/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_rmt/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_tsens/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_sdm/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_i2c/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_ledc/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_parlio/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_twai/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/driver/deprecated -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/driver/i2c/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/driver/touch_sensor/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/driver/twai/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/driver/touch_sensor/esp32/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/http_parser -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp-tls -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp-tls/esp-tls-crypto -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_adc/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_adc/interface -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_adc/esp32/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_adc/deprecated/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_isp/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_cam/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_cam/interface -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_psram/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_jpeg/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_ppa/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_touch_sens/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_touch_sens/hw_ver1/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_eth/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_hid/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/tcp_transport/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_http_client/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_http_server/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_https_ota/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_https_server/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_lcd/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_lcd/interface -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/protobuf-c/protobuf-c -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/protocomm/include/common -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/protocomm/include/security -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/protocomm/include/transports -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/protocomm/include/crypto/srp6a -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/protocomm/proto-c -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_local_ctrl/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/espcoredump/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/espcoredump/include/port/xtensa -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/wear_levelling/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/fatfs/diskio -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/fatfs/src -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/fatfs/vfs -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/idf_test/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/idf_test/include/esp32 -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/ieee802154/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/json/cJSON -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/mqtt/esp-mqtt/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/nvs_sec_provider/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/perfmon/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/rt/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/spiffs/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/wifi_provisioning/include -mlongcalls -Wno-frame-address  -fno-builtin-memcpy -fno-builtin-memset -fno-builtin-bzero -fno-builtin-stpcpy -fno-builtin-strncpy -fdiagnostics-color=always -ffunction-sections -fdata-sections -Wall -Werror=all -Wno-error=unused-function -Wno-error=unused-variable -Wno-error=unused-but-set-variable -Wno-error=deprecated-declarations -Wextra -Wno-error=extra -Wno-unused-parameter -Wno-sign-compare -Wno-enum-conversion -gdwarf-4 -ggdb -Og -fno-shrink-wrap -fmacro-prefix-map=C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026=. -fmacro-prefix-map=C:/Espressif/frameworks/esp-idf-v5.5.1=/IDF -fstrict-volatile-bitfields -fno-jump-tables -fno-tree-switch-conversion -std=gnu17 -Wno-old-style-declaration -MD -MT esp-idf/main/CMakeFiles/__idf_main.dir/main.c.obj -MF esp-idf\main\CMakeFiles\__idf_main.dir\main.c.obj.d -o esp-idf/main/CMakeFiles/__idf_main.dir/main.c.obj -c C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/main.c
+C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/main.c: In function 'app_main':
+C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/main.c:304:25: error: implicit declaration of function 'gpio_get_level' [-Wimplicit-function-declaration]
+  304 |     bool btn_pressed = (gpio_get_level(GPIO_MODE_BUTTON) == 0);
+
+      |                         ^~~~~~~~~~~~~~
+
+[5/13] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/nvs_settings.c.obj
+
+FAILED: esp-idf/main/CMakeFiles/__idf_main.dir/nvs_settings.c.obj 
+
+ccache C:\Espressif\tools\xtensa-esp-elf\esp-14.2.0_20241119\xtensa-esp-elf\bin\xtensa-esp32-elf-gcc.exe -DESP_PLATFORM -DIDF_VER=\"v5.5.1\" -DMBEDTLS_CONFIG_FILE=\"mbedtls/esp_config.h\" -DSOC_MMU_PAGE_SIZE=CONFIG_MMU_PAGE_SIZE -DSOC_XTAL_FREQ_MHZ=CONFIG_XTAL_FREQ -DUNITY_INCLUDE_CONFIG_H -D_GLIBCXX_HAVE_POSIX_SEMAPHORE -D_GLIBCXX_USE_POSIX_SEMAPHORE -D_GNU_SOURCE -D_POSIX_READER_WRITER_LOCKS -IC:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/build/config -IC:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/newlib/platform_include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/freertos/config/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/freertos/config/include/freertos -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/freertos/config/xtensa/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/freertos/FreeRTOS-Kernel/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/freertos/FreeRTOS-Kernel/portable/xtensa/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/freertos/esp_additions/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_hw_support/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_hw_support/include/soc -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_hw_support/include/soc/esp32 -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_hw_support/dma/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_hw_support/ldo/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_hw_support/debug_probe/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_hw_support/mspi_timing_tuning/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_hw_support/mspi_timing_tuning/tuning_scheme_impl/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_hw_support/power_supply/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_hw_support/port/esp32/. -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_hw_support/port/esp32/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/heap/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/heap/tlsf -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/soc/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/soc/esp32 -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/soc/esp32/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/soc/esp32/register -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/hal/platform_port/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/hal/esp32/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/hal/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_rom/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_rom/esp32/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_rom/esp32/include/esp32 -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_rom/esp32 -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_common/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_system/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_system/port/soc -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_system/port/include/private -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/xtensa/esp32/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/xtensa/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/xtensa/deprecated_include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/lwip/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/lwip/include/apps -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/lwip/include/apps/sntp -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/lwip/lwip/src/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/lwip/port/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/lwip/port/freertos/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/lwip/port/esp32xx/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/lwip/port/esp32xx/include/arch -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/lwip/port/esp32xx/include/sys -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_gpio/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_pm/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/mbedtls/port/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/mbedtls/mbedtls/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/mbedtls/mbedtls/library -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/mbedtls/esp_crt_bundle/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/mbedtls/mbedtls/3rdparty/everest/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/mbedtls/mbedtls/3rdparty/p256-m -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/mbedtls/mbedtls/3rdparty/p256-m/p256-m -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_app_format/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_bootloader_format/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/app_update/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/bootloader_support/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/bootloader_support/bootloader_flash/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_partition/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/efuse/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/efuse/esp32/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_mm/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/spi_flash/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_security/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/pthread/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_timer/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_gptimer/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_ringbuf/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_uart/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/vfs/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/app_trace/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_event/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/nvs_flash/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_phy/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_phy/esp32/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_usb_serial_jtag/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_vfs_console/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_netif/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/wpa_supplicant/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/wpa_supplicant/port/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/wpa_supplicant/esp_supplicant/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_coex/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_wifi/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_wifi/include/local -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_wifi/wifi_apps/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_wifi/wifi_apps/nan_app/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_spi/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_gdbstub/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/unity/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/unity/unity/src -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/cmock/CMock/src -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/console -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_pcnt/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_mcpwm/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_ana_cmpr/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_i2s/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/sdmmc/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_sdmmc/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_sdspi/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_sdio/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_dac/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_bitscrambler/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_rmt/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_tsens/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_sdm/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_i2c/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_ledc/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_parlio/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_twai/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/driver/deprecated -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/driver/i2c/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/driver/touch_sensor/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/driver/twai/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/driver/touch_sensor/esp32/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/http_parser -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp-tls -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp-tls/esp-tls-crypto -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_adc/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_adc/interface -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_adc/esp32/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_adc/deprecated/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_isp/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_cam/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_cam/interface -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_psram/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_jpeg/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_ppa/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_touch_sens/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_touch_sens/hw_ver1/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_eth/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_hid/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/tcp_transport/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_http_client/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_http_server/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_https_ota/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_https_server/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_lcd/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_lcd/interface -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/protobuf-c/protobuf-c -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/protocomm/include/common -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/protocomm/include/security -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/protocomm/include/transports -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/protocomm/include/crypto/srp6a -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/protocomm/proto-c -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_local_ctrl/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/espcoredump/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/espcoredump/include/port/xtensa -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/wear_levelling/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/fatfs/diskio -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/fatfs/src -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/fatfs/vfs -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/idf_test/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/idf_test/include/esp32 -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/ieee802154/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/json/cJSON -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/mqtt/esp-mqtt/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/nvs_sec_provider/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/perfmon/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/rt/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/spiffs/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/wifi_provisioning/include -mlongcalls -Wno-frame-address  -fno-builtin-memcpy -fno-builtin-memset -fno-builtin-bzero -fno-builtin-stpcpy -fno-builtin-strncpy -fdiagnostics-color=always -ffunction-sections -fdata-sections -Wall -Werror=all -Wno-error=unused-function -Wno-error=unused-variable -Wno-error=unused-but-set-variable -Wno-error=deprecated-declarations -Wextra -Wno-error=extra -Wno-unused-parameter -Wno-sign-compare -Wno-enum-conversion -gdwarf-4 -ggdb -Og -fno-shrink-wrap -fmacro-prefix-map=C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026=. -fmacro-prefix-map=C:/Espressif/frameworks/esp-idf-v5.5.1=/IDF -fstrict-volatile-bitfields -fno-jump-tables -fno-tree-switch-conversion -std=gnu17 -Wno-old-style-declaration -MD -MT esp-idf/main/CMakeFiles/__idf_main.dir/nvs_settings.c.obj -MF esp-idf\main\CMakeFiles\__idf_main.dir\nvs_settings.c.obj.d -o esp-idf/main/CMakeFiles/__idf_main.dir/nvs_settings.c.obj -c C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/nvs_settings.c
+C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/nvs_settings.c: In function 'settings_save':
+C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/nvs_settings.c:91:5: error: implicit declaration of function 'ESP_RETURN_ON_ERROR' [-Wimplicit-function-declaration]
+
+   91 |     ESP_RETURN_ON_ERROR(nvs_open(NVS_NAMESPACE, NVS_READWRITE, &h), TAG, "NVS open failed");
+
+      |     ^~~~~~~~~~~~~~~~~~~
+
+[6/13] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/wifi_ap.c.obj
+
+FAILED: esp-idf/main/CMakeFiles/__idf_main.dir/wifi_ap.c.obj 
+
+ccache C:\Espressif\tools\xtensa-esp-elf\esp-14.2.0_20241119\xtensa-esp-elf\bin\xtensa-esp32-elf-gcc.exe -DESP_PLATFORM -DIDF_VER=\"v5.5.1\" -DMBEDTLS_CONFIG_FILE=\"mbedtls/esp_config.h\" -DSOC_MMU_PAGE_SIZE=CONFIG_MMU_PAGE_SIZE -DSOC_XTAL_FREQ_MHZ=CONFIG_XTAL_FREQ -DUNITY_INCLUDE_CONFIG_H -D_GLIBCXX_HAVE_POSIX_SEMAPHORE -D_GLIBCXX_USE_POSIX_SEMAPHORE -D_GNU_SOURCE -D_POSIX_READER_WRITER_LOCKS -IC:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/build/config -IC:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/newlib/platform_include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/freertos/config/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/freertos/config/include/freertos -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/freertos/config/xtensa/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/freertos/FreeRTOS-Kernel/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/freertos/FreeRTOS-Kernel/portable/xtensa/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/freertos/esp_additions/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_hw_support/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_hw_support/include/soc -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_hw_support/include/soc/esp32 -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_hw_support/dma/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_hw_support/ldo/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_hw_support/debug_probe/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_hw_support/mspi_timing_tuning/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_hw_support/mspi_timing_tuning/tuning_scheme_impl/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_hw_support/power_supply/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_hw_support/port/esp32/. -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_hw_support/port/esp32/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/heap/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/heap/tlsf -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/soc/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/soc/esp32 -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/soc/esp32/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/soc/esp32/register -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/hal/platform_port/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/hal/esp32/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/hal/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_rom/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_rom/esp32/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_rom/esp32/include/esp32 -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_rom/esp32 -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_common/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_system/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_system/port/soc -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_system/port/include/private -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/xtensa/esp32/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/xtensa/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/xtensa/deprecated_include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/lwip/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/lwip/include/apps -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/lwip/include/apps/sntp -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/lwip/lwip/src/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/lwip/port/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/lwip/port/freertos/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/lwip/port/esp32xx/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/lwip/port/esp32xx/include/arch -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/lwip/port/esp32xx/include/sys -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_gpio/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_pm/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/mbedtls/port/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/mbedtls/mbedtls/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/mbedtls/mbedtls/library -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/mbedtls/esp_crt_bundle/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/mbedtls/mbedtls/3rdparty/everest/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/mbedtls/mbedtls/3rdparty/p256-m -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/mbedtls/mbedtls/3rdparty/p256-m/p256-m -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_app_format/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_bootloader_format/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/app_update/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/bootloader_support/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/bootloader_support/bootloader_flash/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_partition/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/efuse/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/efuse/esp32/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_mm/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/spi_flash/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_security/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/pthread/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_timer/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_gptimer/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_ringbuf/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_uart/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/vfs/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/app_trace/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_event/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/nvs_flash/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_phy/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_phy/esp32/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_usb_serial_jtag/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_vfs_console/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_netif/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/wpa_supplicant/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/wpa_supplicant/port/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/wpa_supplicant/esp_supplicant/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_coex/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_wifi/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_wifi/include/local -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_wifi/wifi_apps/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_wifi/wifi_apps/nan_app/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_spi/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_gdbstub/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/unity/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/unity/unity/src -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/cmock/CMock/src -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/console -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_pcnt/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_mcpwm/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_ana_cmpr/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_i2s/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/sdmmc/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_sdmmc/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_sdspi/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_sdio/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_dac/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_bitscrambler/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_rmt/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_tsens/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_sdm/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_i2c/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_ledc/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_parlio/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_twai/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/driver/deprecated -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/driver/i2c/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/driver/touch_sensor/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/driver/twai/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/driver/touch_sensor/esp32/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/http_parser -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp-tls -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp-tls/esp-tls-crypto -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_adc/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_adc/interface -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_adc/esp32/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_adc/deprecated/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_isp/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_cam/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_cam/interface -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_psram/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_jpeg/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_ppa/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_touch_sens/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_touch_sens/hw_ver1/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_eth/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_hid/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/tcp_transport/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_http_client/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_http_server/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_https_ota/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_https_server/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_lcd/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_lcd/interface -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/protobuf-c/protobuf-c -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/protocomm/include/common -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/protocomm/include/security -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/protocomm/include/transports -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/protocomm/include/crypto/srp6a -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/protocomm/proto-c -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_local_ctrl/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/espcoredump/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/espcoredump/include/port/xtensa -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/wear_levelling/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/fatfs/diskio -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/fatfs/src -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/fatfs/vfs -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/idf_test/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/idf_test/include/esp32 -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/ieee802154/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/json/cJSON -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/mqtt/esp-mqtt/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/nvs_sec_provider/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/perfmon/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/rt/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/spiffs/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/wifi_provisioning/include -mlongcalls -Wno-frame-address  -fno-builtin-memcpy -fno-builtin-memset -fno-builtin-bzero -fno-builtin-stpcpy -fno-builtin-strncpy -fdiagnostics-color=always -ffunction-sections -fdata-sections -Wall -Werror=all -Wno-error=unused-function -Wno-error=unused-variable -Wno-error=unused-but-set-variable -Wno-error=deprecated-declarations -Wextra -Wno-error=extra -Wno-unused-parameter -Wno-sign-compare -Wno-enum-conversion -gdwarf-4 -ggdb -Og -fno-shrink-wrap -fmacro-prefix-map=C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026=. -fmacro-prefix-map=C:/Espressif/frameworks/esp-idf-v5.5.1=/IDF -fstrict-volatile-bitfields -fno-jump-tables -fno-tree-switch-conversion -std=gnu17 -Wno-old-style-declaration -MD -MT esp-idf/main/CMakeFiles/__idf_main.dir/wifi_ap.c.obj -MF esp-idf\main\CMakeFiles\__idf_main.dir\wifi_ap.c.obj.d -o esp-idf/main/CMakeFiles/__idf_main.dir/wifi_ap.c.obj -c C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/wifi_ap.c
+In file included from C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log.h:20,
+                 from C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/wifi_ap.c:8:
+C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/wifi_ap.c: In function 'wifi_event_handler':
+C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/wifi_ap.c:18:49: error: expected ')' before 'MACSTR'
+   18 |         ESP_LOGI(TAG, "Station connected: MAC=" MACSTR " AID=%d",
+      |                                                 ^~~~~~
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log_format.h:15:88: note: in definition of macro 'LOG_FORMAT'
+   15 | #define LOG_FORMAT(letter, format)  LOG_COLOR_ ## letter #letter " (%" PRIu32 ") %s: " format LOG_RESET_COLOR "\n"
+      |                                                                                        ^~~~~~
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log.h:165:94: note: in expansion of macro 'ESP_LOG_LEVEL'
+  165 | #define ESP_LOG_LEVEL_LOCAL(configs, tag, format, ...) do { if (_ESP_LOG_ENABLED(configs)) { ESP_LOG_LEVEL(configs, tag, format, ##__VA_ARGS__); } } while(0)
+      |                                                                                              ^~~~~~~~~~~~~
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log.h:127:41: note: in expansion of macro 'ESP_LOG_LEVEL_LOCAL'
+  127 | #define ESP_LOGI(tag, format, ...) do { ESP_LOG_LEVEL_LOCAL(ESP_LOG_INFO, tag, format, ##__VA_ARGS__); } while(0)
+      |                                         ^~~~~~~~~~~~~~~~~~~
+C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/wifi_ap.c:18:9: note: in expansion of macro 'ESP_LOGI'
+   18 |         ESP_LOGI(TAG, "Station connected: MAC=" MACSTR " AID=%d",
+      |         ^~~~~~~~
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log.h:220:72: note: to match this '('
+  220 |         if (ESP_LOG_GET_LEVEL(configs)==ESP_LOG_ERROR)        { esp_log(ESP_LOG_CONFIG_INIT(ESP_LOG_ERROR),   tag, LOG_FORMAT(E, format), esp_log_timestamp(), tag, ##__VA_ARGS__); } \
+      |                                                                        ^
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log.h:165:94: note: in expansion of macro 'ESP_LOG_LEVEL'
+  165 | #define ESP_LOG_LEVEL_LOCAL(configs, tag, format, ...) do { if (_ESP_LOG_ENABLED(configs)) { ESP_LOG_LEVEL(configs, tag, format, ##__VA_ARGS__); } } while(0)
+      |                                                                                              ^~~~~~~~~~~~~
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log.h:127:41: note: in expansion of macro 'ESP_LOG_LEVEL_LOCAL'
+  127 | #define ESP_LOGI(tag, format, ...) do { ESP_LOG_LEVEL_LOCAL(ESP_LOG_INFO, tag, format, ##__VA_ARGS__); } while(0)
+      |                                         ^~~~~~~~~~~~~~~~~~~
+C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/wifi_ap.c:18:9: note: in expansion of macro 'ESP_LOGI'
+   18 |         ESP_LOGI(TAG, "Station connected: MAC=" MACSTR " AID=%d",
+      |         ^~~~~~~~
+C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/wifi_ap.c:18:49: error: expected ')' before 'MACSTR'
+   18 |         ESP_LOGI(TAG, "Station connected: MAC=" MACSTR " AID=%d",
+      |                                                 ^~~~~~
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log_format.h:15:88: note: in definition of macro 'LOG_FORMAT'
+   15 | #define LOG_FORMAT(letter, format)  LOG_COLOR_ ## letter #letter " (%" PRIu32 ") %s: " format LOG_RESET_COLOR "\n"
+      |                                                                                        ^~~~~~
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log.h:165:94: note: in expansion of macro 'ESP_LOG_LEVEL'
+  165 | #define ESP_LOG_LEVEL_LOCAL(configs, tag, format, ...) do { if (_ESP_LOG_ENABLED(configs)) { ESP_LOG_LEVEL(configs, tag, format, ##__VA_ARGS__); } } while(0)
+      |                                                                                              ^~~~~~~~~~~~~
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log.h:127:41: note: in expansion of macro 'ESP_LOG_LEVEL_LOCAL'
+  127 | #define ESP_LOGI(tag, format, ...) do { ESP_LOG_LEVEL_LOCAL(ESP_LOG_INFO, tag, format, ##__VA_ARGS__); } while(0)
+      |                                         ^~~~~~~~~~~~~~~~~~~
+C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/wifi_ap.c:18:9: note: in expansion of macro 'ESP_LOGI'
+   18 |         ESP_LOGI(TAG, "Station connected: MAC=" MACSTR " AID=%d",
+      |         ^~~~~~~~
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log.h:221:72: note: to match this '('
+  221 |         else if (ESP_LOG_GET_LEVEL(configs)==ESP_LOG_WARN)    { esp_log(ESP_LOG_CONFIG_INIT(ESP_LOG_WARN),    tag, LOG_FORMAT(W, format), esp_log_timestamp(), tag, ##__VA_ARGS__); } \
+      |                                                                        ^
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log.h:165:94: note: in expansion of macro 'ESP_LOG_LEVEL'
+  165 | #define ESP_LOG_LEVEL_LOCAL(configs, tag, format, ...) do { if (_ESP_LOG_ENABLED(configs)) { ESP_LOG_LEVEL(configs, tag, format, ##__VA_ARGS__); } } while(0)
+      |                                                                                              ^~~~~~~~~~~~~
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log.h:127:41: note: in expansion of macro 'ESP_LOG_LEVEL_LOCAL'
+  127 | #define ESP_LOGI(tag, format, ...) do { ESP_LOG_LEVEL_LOCAL(ESP_LOG_INFO, tag, format, ##__VA_ARGS__); } while(0)
+      |                                         ^~~~~~~~~~~~~~~~~~~
+C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/wifi_ap.c:18:9: note: in expansion of macro 'ESP_LOGI'
+   18 |         ESP_LOGI(TAG, "Station connected: MAC=" MACSTR " AID=%d",
+      |         ^~~~~~~~
+C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/wifi_ap.c:18:49: error: expected ')' before 'MACSTR'
+   18 |         ESP_LOGI(TAG, "Station connected: MAC=" MACSTR " AID=%d",
+      |                                                 ^~~~~~
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log_format.h:15:88: note: in definition of macro 'LOG_FORMAT'
+   15 | #define LOG_FORMAT(letter, format)  LOG_COLOR_ ## letter #letter " (%" PRIu32 ") %s: " format LOG_RESET_COLOR "\n"
+      |                                                                                        ^~~~~~
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log.h:165:94: note: in expansion of macro 'ESP_LOG_LEVEL'
+  165 | #define ESP_LOG_LEVEL_LOCAL(configs, tag, format, ...) do { if (_ESP_LOG_ENABLED(configs)) { ESP_LOG_LEVEL(configs, tag, format, ##__VA_ARGS__); } } while(0)
+      |                                                                                              ^~~~~~~~~~~~~
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log.h:127:41: note: in expansion of macro 'ESP_LOG_LEVEL_LOCAL'
+  127 | #define ESP_LOGI(tag, format, ...) do { ESP_LOG_LEVEL_LOCAL(ESP_LOG_INFO, tag, format, ##__VA_ARGS__); } while(0)
+      |                                         ^~~~~~~~~~~~~~~~~~~
+C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/wifi_ap.c:18:9: note: in expansion of macro 'ESP_LOGI'
+   18 |         ESP_LOGI(TAG, "Station connected: MAC=" MACSTR " AID=%d",
+      |         ^~~~~~~~
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log.h:222:72: note: to match this '('
+  222 |         else if (ESP_LOG_GET_LEVEL(configs)==ESP_LOG_DEBUG)   { esp_log(ESP_LOG_CONFIG_INIT(ESP_LOG_DEBUG),   tag, LOG_FORMAT(D, format), esp_log_timestamp(), tag, ##__VA_ARGS__); } \
+      |                                                                        ^
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log.h:165:94: note: in expansion of macro 'ESP_LOG_LEVEL'
+  165 | #define ESP_LOG_LEVEL_LOCAL(configs, tag, format, ...) do { if (_ESP_LOG_ENABLED(configs)) { ESP_LOG_LEVEL(configs, tag, format, ##__VA_ARGS__); } } while(0)
+      |                                                                                              ^~~~~~~~~~~~~
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log.h:127:41: note: in expansion of macro 'ESP_LOG_LEVEL_LOCAL'
+  127 | #define ESP_LOGI(tag, format, ...) do { ESP_LOG_LEVEL_LOCAL(ESP_LOG_INFO, tag, format, ##__VA_ARGS__); } while(0)
+      |                                         ^~~~~~~~~~~~~~~~~~~
+C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/wifi_ap.c:18:9: note: in expansion of macro 'ESP_LOGI'
+   18 |         ESP_LOGI(TAG, "Station connected: MAC=" MACSTR " AID=%d",
+      |         ^~~~~~~~
+C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/wifi_ap.c:18:49: error: expected ')' before 'MACSTR'
+   18 |         ESP_LOGI(TAG, "Station connected: MAC=" MACSTR " AID=%d",
+      |                                                 ^~~~~~
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log_format.h:15:88: note: in definition of macro 'LOG_FORMAT'
+   15 | #define LOG_FORMAT(letter, format)  LOG_COLOR_ ## letter #letter " (%" PRIu32 ") %s: " format LOG_RESET_COLOR "\n"
+      |                                                                                        ^~~~~~
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log.h:165:94: note: in expansion of macro 'ESP_LOG_LEVEL'
+  165 | #define ESP_LOG_LEVEL_LOCAL(configs, tag, format, ...) do { if (_ESP_LOG_ENABLED(configs)) { ESP_LOG_LEVEL(configs, tag, format, ##__VA_ARGS__); } } while(0)
+      |                                                                                              ^~~~~~~~~~~~~
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log.h:127:41: note: in expansion of macro 'ESP_LOG_LEVEL_LOCAL'
+  127 | #define ESP_LOGI(tag, format, ...) do { ESP_LOG_LEVEL_LOCAL(ESP_LOG_INFO, tag, format, ##__VA_ARGS__); } while(0)
+      |                                         ^~~~~~~~~~~~~~~~~~~
+C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/wifi_ap.c:18:9: note: in expansion of macro 'ESP_LOGI'
+   18 |         ESP_LOGI(TAG, "Station connected: MAC=" MACSTR " AID=%d",
+      |         ^~~~~~~~
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log.h:223:72: note: to match this '('
+  223 |         else if (ESP_LOG_GET_LEVEL(configs)==ESP_LOG_VERBOSE) { esp_log(ESP_LOG_CONFIG_INIT(ESP_LOG_VERBOSE), tag, LOG_FORMAT(V, format), esp_log_timestamp(), tag, ##__VA_ARGS__); } \
+      |                                                                        ^
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log.h:165:94: note: in expansion of macro 'ESP_LOG_LEVEL'
+  165 | #define ESP_LOG_LEVEL_LOCAL(configs, tag, format, ...) do { if (_ESP_LOG_ENABLED(configs)) { ESP_LOG_LEVEL(configs, tag, format, ##__VA_ARGS__); } } while(0)
+      |                                                                                              ^~~~~~~~~~~~~
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log.h:127:41: note: in expansion of macro 'ESP_LOG_LEVEL_LOCAL'
+  127 | #define ESP_LOGI(tag, format, ...) do { ESP_LOG_LEVEL_LOCAL(ESP_LOG_INFO, tag, format, ##__VA_ARGS__); } while(0)
+      |                                         ^~~~~~~~~~~~~~~~~~~
+C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/wifi_ap.c:18:9: note: in expansion of macro 'ESP_LOGI'
+   18 |         ESP_LOGI(TAG, "Station connected: MAC=" MACSTR " AID=%d",
+      |         ^~~~~~~~
+C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/wifi_ap.c:18:49: error: expected ')' before 'MACSTR'
+   18 |         ESP_LOGI(TAG, "Station connected: MAC=" MACSTR " AID=%d",
+      |                                                 ^~~~~~
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log_format.h:15:88: note: in definition of macro 'LOG_FORMAT'
+   15 | #define LOG_FORMAT(letter, format)  LOG_COLOR_ ## letter #letter " (%" PRIu32 ") %s: " format LOG_RESET_COLOR "\n"
+      |                                                                                        ^~~~~~
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log.h:165:94: note: in expansion of macro 'ESP_LOG_LEVEL'
+  165 | #define ESP_LOG_LEVEL_LOCAL(configs, tag, format, ...) do { if (_ESP_LOG_ENABLED(configs)) { ESP_LOG_LEVEL(configs, tag, format, ##__VA_ARGS__); } } while(0)
+      |                                                                                              ^~~~~~~~~~~~~
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log.h:127:41: note: in expansion of macro 'ESP_LOG_LEVEL_LOCAL'
+  127 | #define ESP_LOGI(tag, format, ...) do { ESP_LOG_LEVEL_LOCAL(ESP_LOG_INFO, tag, format, ##__VA_ARGS__); } while(0)
+      |                                         ^~~~~~~~~~~~~~~~~~~
+C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/wifi_ap.c:18:9: note: in expansion of macro 'ESP_LOGI'
+   18 |         ESP_LOGI(TAG, "Station connected: MAC=" MACSTR " AID=%d",
+      |         ^~~~~~~~
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log.h:224:72: note: to match this '('
+  224 |         else                                                  { esp_log(ESP_LOG_CONFIG_INIT(ESP_LOG_INFO),    tag, LOG_FORMAT(I, format), esp_log_timestamp(), tag, ##__VA_ARGS__); } \
+      |                                                                        ^
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log.h:165:94: note: in expansion of macro 'ESP_LOG_LEVEL'
+  165 | #define ESP_LOG_LEVEL_LOCAL(configs, tag, format, ...) do { if (_ESP_LOG_ENABLED(configs)) { ESP_LOG_LEVEL(configs, tag, format, ##__VA_ARGS__); } } while(0)
+      |                                                                                              ^~~~~~~~~~~~~
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log.h:127:41: note: in expansion of macro 'ESP_LOG_LEVEL_LOCAL'
+  127 | #define ESP_LOGI(tag, format, ...) do { ESP_LOG_LEVEL_LOCAL(ESP_LOG_INFO, tag, format, ##__VA_ARGS__); } while(0)
+      |                                         ^~~~~~~~~~~~~~~~~~~
+C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/wifi_ap.c:18:9: note: in expansion of macro 'ESP_LOGI'
+   18 |         ESP_LOGI(TAG, "Station connected: MAC=" MACSTR " AID=%d",
+      |         ^~~~~~~~
+C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/wifi_ap.c:17:39: warning: unused variable 'event' [-Wunused-variable]
+   17 |         wifi_event_ap_staconnected_t *event = (wifi_event_ap_staconnected_t *)event_data;
+      |                                       ^~~~~
+C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/wifi_ap.c:22:52: error: expected ')' before 'MACSTR'
+   22 |         ESP_LOGI(TAG, "Station disconnected: MAC=" MACSTR " AID=%d",
+      |                                                    ^~~~~~
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log_format.h:15:88: note: in definition of macro 'LOG_FORMAT'
+   15 | #define LOG_FORMAT(letter, format)  LOG_COLOR_ ## letter #letter " (%" PRIu32 ") %s: " format LOG_RESET_COLOR "\n"
+      |                                                                                        ^~~~~~
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log.h:165:94: note: in expansion of macro 'ESP_LOG_LEVEL'
+  165 | #define ESP_LOG_LEVEL_LOCAL(configs, tag, format, ...) do { if (_ESP_LOG_ENABLED(configs)) { ESP_LOG_LEVEL(configs, tag, format, ##__VA_ARGS__); } } while(0)
+      |                                                                                              ^~~~~~~~~~~~~
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log.h:127:41: note: in expansion of macro 'ESP_LOG_LEVEL_LOCAL'
+  127 | #define ESP_LOGI(tag, format, ...) do { ESP_LOG_LEVEL_LOCAL(ESP_LOG_INFO, tag, format, ##__VA_ARGS__); } while(0)
+      |                                         ^~~~~~~~~~~~~~~~~~~
+C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/wifi_ap.c:22:9: note: in expansion of macro 'ESP_LOGI'
+   22 |         ESP_LOGI(TAG, "Station disconnected: MAC=" MACSTR " AID=%d",
+      |         ^~~~~~~~
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log.h:220:72: note: to match this '('
+  220 |         if (ESP_LOG_GET_LEVEL(configs)==ESP_LOG_ERROR)        { esp_log(ESP_LOG_CONFIG_INIT(ESP_LOG_ERROR),   tag, LOG_FORMAT(E, format), esp_log_timestamp(), tag, ##__VA_ARGS__); } \
+      |                                                                        ^
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log.h:165:94: note: in expansion of macro 'ESP_LOG_LEVEL'
+  165 | #define ESP_LOG_LEVEL_LOCAL(configs, tag, format, ...) do { if (_ESP_LOG_ENABLED(configs)) { ESP_LOG_LEVEL(configs, tag, format, ##__VA_ARGS__); } } while(0)
+      |                                                                                              ^~~~~~~~~~~~~
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log.h:127:41: note: in expansion of macro 'ESP_LOG_LEVEL_LOCAL'
+  127 | #define ESP_LOGI(tag, format, ...) do { ESP_LOG_LEVEL_LOCAL(ESP_LOG_INFO, tag, format, ##__VA_ARGS__); } while(0)
+      |                                         ^~~~~~~~~~~~~~~~~~~
+C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/wifi_ap.c:22:9: note: in expansion of macro 'ESP_LOGI'
+   22 |         ESP_LOGI(TAG, "Station disconnected: MAC=" MACSTR " AID=%d",
+      |         ^~~~~~~~
+C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/wifi_ap.c:22:52: error: expected ')' before 'MACSTR'
+   22 |         ESP_LOGI(TAG, "Station disconnected: MAC=" MACSTR " AID=%d",
+      |                                                    ^~~~~~
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log_format.h:15:88: note: in definition of macro 'LOG_FORMAT'
+   15 | #define LOG_FORMAT(letter, format)  LOG_COLOR_ ## letter #letter " (%" PRIu32 ") %s: " format LOG_RESET_COLOR "\n"
+      |                                                                                        ^~~~~~
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log.h:165:94: note: in expansion of macro 'ESP_LOG_LEVEL'
+  165 | #define ESP_LOG_LEVEL_LOCAL(configs, tag, format, ...) do { if (_ESP_LOG_ENABLED(configs)) { ESP_LOG_LEVEL(configs, tag, format, ##__VA_ARGS__); } } while(0)
+      |                                                                                              ^~~~~~~~~~~~~
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log.h:127:41: note: in expansion of macro 'ESP_LOG_LEVEL_LOCAL'
+  127 | #define ESP_LOGI(tag, format, ...) do { ESP_LOG_LEVEL_LOCAL(ESP_LOG_INFO, tag, format, ##__VA_ARGS__); } while(0)
+      |                                         ^~~~~~~~~~~~~~~~~~~
+C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/wifi_ap.c:22:9: note: in expansion of macro 'ESP_LOGI'
+   22 |         ESP_LOGI(TAG, "Station disconnected: MAC=" MACSTR " AID=%d",
+      |         ^~~~~~~~
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log.h:221:72: note: to match this '('
+  221 |         else if (ESP_LOG_GET_LEVEL(configs)==ESP_LOG_WARN)    { esp_log(ESP_LOG_CONFIG_INIT(ESP_LOG_WARN),    tag, LOG_FORMAT(W, format), esp_log_timestamp(), tag, ##__VA_ARGS__); } \
+      |                                                                        ^
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log.h:165:94: note: in expansion of macro 'ESP_LOG_LEVEL'
+  165 | #define ESP_LOG_LEVEL_LOCAL(configs, tag, format, ...) do { if (_ESP_LOG_ENABLED(configs)) { ESP_LOG_LEVEL(configs, tag, format, ##__VA_ARGS__); } } while(0)
+      |                                                                                              ^~~~~~~~~~~~~
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log.h:127:41: note: in expansion of macro 'ESP_LOG_LEVEL_LOCAL'
+  127 | #define ESP_LOGI(tag, format, ...) do { ESP_LOG_LEVEL_LOCAL(ESP_LOG_INFO, tag, format, ##__VA_ARGS__); } while(0)
+      |                                         ^~~~~~~~~~~~~~~~~~~
+C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/wifi_ap.c:22:9: note: in expansion of macro 'ESP_LOGI'
+   22 |         ESP_LOGI(TAG, "Station disconnected: MAC=" MACSTR " AID=%d",
+      |         ^~~~~~~~
+C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/wifi_ap.c:22:52: error: expected ')' before 'MACSTR'
+   22 |         ESP_LOGI(TAG, "Station disconnected: MAC=" MACSTR " AID=%d",
+      |                                                    ^~~~~~
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log_format.h:15:88: note: in definition of macro 'LOG_FORMAT'
+   15 | #define LOG_FORMAT(letter, format)  LOG_COLOR_ ## letter #letter " (%" PRIu32 ") %s: " format LOG_RESET_COLOR "\n"
+      |                                                                                        ^~~~~~
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log.h:165:94: note: in expansion of macro 'ESP_LOG_LEVEL'
+  165 | #define ESP_LOG_LEVEL_LOCAL(configs, tag, format, ...) do { if (_ESP_LOG_ENABLED(configs)) { ESP_LOG_LEVEL(configs, tag, format, ##__VA_ARGS__); } } while(0)
+      |                                                                                              ^~~~~~~~~~~~~
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log.h:127:41: note: in expansion of macro 'ESP_LOG_LEVEL_LOCAL'
+  127 | #define ESP_LOGI(tag, format, ...) do { ESP_LOG_LEVEL_LOCAL(ESP_LOG_INFO, tag, format, ##__VA_ARGS__); } while(0)
+      |                                         ^~~~~~~~~~~~~~~~~~~
+C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/wifi_ap.c:22:9: note: in expansion of macro 'ESP_LOGI'
+   22 |         ESP_LOGI(TAG, "Station disconnected: MAC=" MACSTR " AID=%d",
+      |         ^~~~~~~~
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log.h:222:72: note: to match this '('
+  222 |         else if (ESP_LOG_GET_LEVEL(configs)==ESP_LOG_DEBUG)   { esp_log(ESP_LOG_CONFIG_INIT(ESP_LOG_DEBUG),   tag, LOG_FORMAT(D, format), esp_log_timestamp(), tag, ##__VA_ARGS__); } \
+      |                                                                        ^
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log.h:165:94: note: in expansion of macro 'ESP_LOG_LEVEL'
+  165 | #define ESP_LOG_LEVEL_LOCAL(configs, tag, format, ...) do { if (_ESP_LOG_ENABLED(configs)) { ESP_LOG_LEVEL(configs, tag, format, ##__VA_ARGS__); } } while(0)
+      |                                                                                              ^~~~~~~~~~~~~
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log.h:127:41: note: in expansion of macro 'ESP_LOG_LEVEL_LOCAL'
+  127 | #define ESP_LOGI(tag, format, ...) do { ESP_LOG_LEVEL_LOCAL(ESP_LOG_INFO, tag, format, ##__VA_ARGS__); } while(0)
+      |                                         ^~~~~~~~~~~~~~~~~~~
+C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/wifi_ap.c:22:9: note: in expansion of macro 'ESP_LOGI'
+   22 |         ESP_LOGI(TAG, "Station disconnected: MAC=" MACSTR " AID=%d",
+      |         ^~~~~~~~
+C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/wifi_ap.c:22:52: error: expected ')' before 'MACSTR'
+   22 |         ESP_LOGI(TAG, "Station disconnected: MAC=" MACSTR " AID=%d",
+      |                                                    ^~~~~~
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log_format.h:15:88: note: in definition of macro 'LOG_FORMAT'
+   15 | #define LOG_FORMAT(letter, format)  LOG_COLOR_ ## letter #letter " (%" PRIu32 ") %s: " format LOG_RESET_COLOR "\n"
+      |                                                                                        ^~~~~~
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log.h:165:94: note: in expansion of macro 'ESP_LOG_LEVEL'
+  165 | #define ESP_LOG_LEVEL_LOCAL(configs, tag, format, ...) do { if (_ESP_LOG_ENABLED(configs)) { ESP_LOG_LEVEL(configs, tag, format, ##__VA_ARGS__); } } while(0)
+      |                                                                                              ^~~~~~~~~~~~~
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log.h:127:41: note: in expansion of macro 'ESP_LOG_LEVEL_LOCAL'
+  127 | #define ESP_LOGI(tag, format, ...) do { ESP_LOG_LEVEL_LOCAL(ESP_LOG_INFO, tag, format, ##__VA_ARGS__); } while(0)
+      |                                         ^~~~~~~~~~~~~~~~~~~
+C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/wifi_ap.c:22:9: note: in expansion of macro 'ESP_LOGI'
+   22 |         ESP_LOGI(TAG, "Station disconnected: MAC=" MACSTR " AID=%d",
+      |         ^~~~~~~~
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log.h:223:72: note: to match this '('
+  223 |         else if (ESP_LOG_GET_LEVEL(configs)==ESP_LOG_VERBOSE) { esp_log(ESP_LOG_CONFIG_INIT(ESP_LOG_VERBOSE), tag, LOG_FORMAT(V, format), esp_log_timestamp(), tag, ##__VA_ARGS__); } \
+      |                                                                        ^
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log.h:165:94: note: in expansion of macro 'ESP_LOG_LEVEL'
+  165 | #define ESP_LOG_LEVEL_LOCAL(configs, tag, format, ...) do { if (_ESP_LOG_ENABLED(configs)) { ESP_LOG_LEVEL(configs, tag, format, ##__VA_ARGS__); } } while(0)
+      |                                                                                              ^~~~~~~~~~~~~
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log.h:127:41: note: in expansion of macro 'ESP_LOG_LEVEL_LOCAL'
+  127 | #define ESP_LOGI(tag, format, ...) do { ESP_LOG_LEVEL_LOCAL(ESP_LOG_INFO, tag, format, ##__VA_ARGS__); } while(0)
+      |                                         ^~~~~~~~~~~~~~~~~~~
+C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/wifi_ap.c:22:9: note: in expansion of macro 'ESP_LOGI'
+   22 |         ESP_LOGI(TAG, "Station disconnected: MAC=" MACSTR " AID=%d",
+      |         ^~~~~~~~
+C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/wifi_ap.c:22:52: error: expected ')' before 'MACSTR'
+   22 |         ESP_LOGI(TAG, "Station disconnected: MAC=" MACSTR " AID=%d",
+      |                                                    ^~~~~~
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log_format.h:15:88: note: in definition of macro 'LOG_FORMAT'
+   15 | #define LOG_FORMAT(letter, format)  LOG_COLOR_ ## letter #letter " (%" PRIu32 ") %s: " format LOG_RESET_COLOR "\n"
+      |                                                                                        ^~~~~~
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log.h:165:94: note: in expansion of macro 'ESP_LOG_LEVEL'
+  165 | #define ESP_LOG_LEVEL_LOCAL(configs, tag, format, ...) do { if (_ESP_LOG_ENABLED(configs)) { ESP_LOG_LEVEL(configs, tag, format, ##__VA_ARGS__); } } while(0)
+      |                                                                                              ^~~~~~~~~~~~~
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log.h:127:41: note: in expansion of macro 'ESP_LOG_LEVEL_LOCAL'
+  127 | #define ESP_LOGI(tag, format, ...) do { ESP_LOG_LEVEL_LOCAL(ESP_LOG_INFO, tag, format, ##__VA_ARGS__); } while(0)
+      |                                         ^~~~~~~~~~~~~~~~~~~
+C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/wifi_ap.c:22:9: note: in expansion of macro 'ESP_LOGI'
+   22 |         ESP_LOGI(TAG, "Station disconnected: MAC=" MACSTR " AID=%d",
+      |         ^~~~~~~~
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log.h:224:72: note: to match this '('
+  224 |         else                                                  { esp_log(ESP_LOG_CONFIG_INIT(ESP_LOG_INFO),    tag, LOG_FORMAT(I, format), esp_log_timestamp(), tag, ##__VA_ARGS__); } \
+      |                                                                        ^
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log.h:165:94: note: in expansion of macro 'ESP_LOG_LEVEL'
+  165 | #define ESP_LOG_LEVEL_LOCAL(configs, tag, format, ...) do { if (_ESP_LOG_ENABLED(configs)) { ESP_LOG_LEVEL(configs, tag, format, ##__VA_ARGS__); } } while(0)
+      |                                                                                              ^~~~~~~~~~~~~
+C:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include/esp_log.h:127:41: note: in expansion of macro 'ESP_LOG_LEVEL_LOCAL'
+  127 | #define ESP_LOGI(tag, format, ...) do { ESP_LOG_LEVEL_LOCAL(ESP_LOG_INFO, tag, format, ##__VA_ARGS__); } while(0)
+      |                                         ^~~~~~~~~~~~~~~~~~~
+C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/wifi_ap.c:22:9: note: in expansion of macro 'ESP_LOGI'
+   22 |         ESP_LOGI(TAG, "Station disconnected: MAC=" MACSTR " AID=%d",
+      |         ^~~~~~~~
+C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/wifi_ap.c:21:42: warning: unused variable 'event' [-Wunused-variable]
+   21 |         wifi_event_ap_stadisconnected_t *event = (wifi_event_ap_stadisconnected_t *)event_data;
+
+      |                                          ^~~~~
+
+[7/13] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/web_pages.c.obj
+
+FAILED: esp-idf/main/CMakeFiles/__idf_main.dir/web_pages.c.obj 
+
+ccache C:\Espressif\tools\xtensa-esp-elf\esp-14.2.0_20241119\xtensa-esp-elf\bin\xtensa-esp32-elf-gcc.exe -DESP_PLATFORM -DIDF_VER=\"v5.5.1\" -DMBEDTLS_CONFIG_FILE=\"mbedtls/esp_config.h\" -DSOC_MMU_PAGE_SIZE=CONFIG_MMU_PAGE_SIZE -DSOC_XTAL_FREQ_MHZ=CONFIG_XTAL_FREQ -DUNITY_INCLUDE_CONFIG_H -D_GLIBCXX_HAVE_POSIX_SEMAPHORE -D_GLIBCXX_USE_POSIX_SEMAPHORE -D_GNU_SOURCE -D_POSIX_READER_WRITER_LOCKS -IC:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/build/config -IC:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/newlib/platform_include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/freertos/config/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/freertos/config/include/freertos -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/freertos/config/xtensa/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/freertos/FreeRTOS-Kernel/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/freertos/FreeRTOS-Kernel/portable/xtensa/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/freertos/esp_additions/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_hw_support/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_hw_support/include/soc -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_hw_support/include/soc/esp32 -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_hw_support/dma/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_hw_support/ldo/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_hw_support/debug_probe/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_hw_support/mspi_timing_tuning/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_hw_support/mspi_timing_tuning/tuning_scheme_impl/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_hw_support/power_supply/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_hw_support/port/esp32/. -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_hw_support/port/esp32/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/heap/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/heap/tlsf -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/log/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/soc/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/soc/esp32 -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/soc/esp32/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/soc/esp32/register -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/hal/platform_port/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/hal/esp32/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/hal/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_rom/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_rom/esp32/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_rom/esp32/include/esp32 -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_rom/esp32 -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_common/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_system/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_system/port/soc -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_system/port/include/private -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/xtensa/esp32/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/xtensa/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/xtensa/deprecated_include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/lwip/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/lwip/include/apps -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/lwip/include/apps/sntp -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/lwip/lwip/src/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/lwip/port/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/lwip/port/freertos/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/lwip/port/esp32xx/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/lwip/port/esp32xx/include/arch -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/lwip/port/esp32xx/include/sys -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_gpio/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_pm/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/mbedtls/port/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/mbedtls/mbedtls/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/mbedtls/mbedtls/library -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/mbedtls/esp_crt_bundle/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/mbedtls/mbedtls/3rdparty/everest/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/mbedtls/mbedtls/3rdparty/p256-m -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/mbedtls/mbedtls/3rdparty/p256-m/p256-m -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_app_format/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_bootloader_format/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/app_update/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/bootloader_support/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/bootloader_support/bootloader_flash/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_partition/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/efuse/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/efuse/esp32/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_mm/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/spi_flash/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_security/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/pthread/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_timer/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_gptimer/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_ringbuf/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_uart/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/vfs/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/app_trace/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_event/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/nvs_flash/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_phy/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_phy/esp32/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_usb_serial_jtag/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_vfs_console/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_netif/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/wpa_supplicant/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/wpa_supplicant/port/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/wpa_supplicant/esp_supplicant/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_coex/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_wifi/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_wifi/include/local -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_wifi/wifi_apps/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_wifi/wifi_apps/nan_app/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_spi/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_gdbstub/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/unity/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/unity/unity/src -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/cmock/CMock/src -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/console -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_pcnt/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_mcpwm/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_ana_cmpr/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_i2s/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/sdmmc/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_sdmmc/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_sdspi/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_sdio/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_dac/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_bitscrambler/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_rmt/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_tsens/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_sdm/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_i2c/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_ledc/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_parlio/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_twai/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/driver/deprecated -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/driver/i2c/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/driver/touch_sensor/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/driver/twai/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/driver/touch_sensor/esp32/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/http_parser -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp-tls -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp-tls/esp-tls-crypto -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_adc/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_adc/interface -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_adc/esp32/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_adc/deprecated/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_isp/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_cam/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_cam/interface -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_psram/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_jpeg/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_ppa/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_touch_sens/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_driver_touch_sens/hw_ver1/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_eth/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_hid/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/tcp_transport/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_http_client/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_http_server/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_https_ota/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_https_server/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_lcd/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_lcd/interface -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/protobuf-c/protobuf-c -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/protocomm/include/common -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/protocomm/include/security -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/protocomm/include/transports -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/protocomm/include/crypto/srp6a -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/protocomm/proto-c -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/esp_local_ctrl/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/espcoredump/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/espcoredump/include/port/xtensa -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/wear_levelling/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/fatfs/diskio -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/fatfs/src -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/fatfs/vfs -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/idf_test/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/idf_test/include/esp32 -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/ieee802154/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/json/cJSON -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/mqtt/esp-mqtt/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/nvs_sec_provider/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/perfmon/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/rt/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/spiffs/include -IC:/Espressif/frameworks/esp-idf-v5.5.1/components/wifi_provisioning/include -mlongcalls -Wno-frame-address  -fno-builtin-memcpy -fno-builtin-memset -fno-builtin-bzero -fno-builtin-stpcpy -fno-builtin-strncpy -fdiagnostics-color=always -ffunction-sections -fdata-sections -Wall -Werror=all -Wno-error=unused-function -Wno-error=unused-variable -Wno-error=unused-but-set-variable -Wno-error=deprecated-declarations -Wextra -Wno-error=extra -Wno-unused-parameter -Wno-sign-compare -Wno-enum-conversion -gdwarf-4 -ggdb -Og -fno-shrink-wrap -fmacro-prefix-map=C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026=. -fmacro-prefix-map=C:/Espressif/frameworks/esp-idf-v5.5.1=/IDF -fstrict-volatile-bitfields -fno-jump-tables -fno-tree-switch-conversion -std=gnu17 -Wno-old-style-declaration -MD -MT esp-idf/main/CMakeFiles/__idf_main.dir/web_pages.c.obj -MF esp-idf\main\CMakeFiles\__idf_main.dir\web_pages.c.obj.d -o esp-idf/main/CMakeFiles/__idf_main.dir/web_pages.c.obj -c C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/web_pages.c
+C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/web_pages.c: In function 'web_send_waveform_page':
+C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/web_pages.c:329:9: warning: unused variable 'num_cyc' [-Wunused-variable]
+  329 |     int num_cyc = ctx->settings.num_test_cycles;
+      |         ^~~~~~~
+C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/web_pages.c: At top level:
+C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/web_pages.c:10:20: warning: 'TAG' defined but not used [-Wunused-variable]
+   10 | static const char *TAG = "WEB_PAGE";
+      |                    ^~~
+C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/web_pages.c: In function 'send_page_start':
+C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/web_pages.c:20:9: error: '<!DOCTYPE html><html lang='e...' directive output truncated writing 133 bytes into a region of size 128 [-Werror=format-truncation=]
+   20 |         "<!DOCTYPE html><html lang='en'><head>"
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/web_pages.c:23:12: note: format string is defined here
+   20 |         "<!DOCTYPE html><html lang='en'><head>"
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   21 |         "<meta charset='UTF-8'>"
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~
+   22 |         "<meta name='viewport' content='width=device-width,initial-scale=1'>"
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   23 |         "<title>%s</title>", title);
+      |         ~~~^~~~~
+C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/web_pages.c:19:5: note: 'snprintf' output 142 or more bytes into a destination of size 128
+   19 |     snprintf(buf, sizeof(buf),
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~
+   20 |         "<!DOCTYPE html><html lang='en'><head>"
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   21 |         "<meta charset='UTF-8'>"
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~
+   22 |         "<meta name='viewport' content='width=device-width,initial-scale=1'>"
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   23 |         "<title>%s</title>", title);
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/web_pages.c: In function 'web_send_waveform_page':
+C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/web_pages.c:252:9: error: ''>&#9889; Set Minimum Amplit...' directive output truncated writing 277 bytes into a region of size between 0 and 46 [-Werror=format-truncation=]
+  252 |         "<div class='settings-group'>"
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/web_pages.c:264:12: note: format string is defined here
+  262 |         "style='background:rgba(59,130,246,0.1);color:#3b82f6;border:2px solid #3b82f6;width:100%%'>"
+      |                                                                                                   ~~~
+  263 |         "&#9889; Set Minimum Amplitude Now</button>"
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  264 |         "<small>Sets DAC to current minimum value immediately</small>"
+      |         ~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  265 |         "</div>"
+      |         ~~~~~~~~
+  266 |         "<div class='form-group'>"
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~
+  267 |         "<button type='button' onclick='saveMinAmp()' class='btn' "
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  268 |         "style='background:rgba(6,214,160,0.1);color:#06d6a0;border:2px solid #06d6a0;width:100%%'>"
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/web_pages.c:251:5: note: 'snprintf' output between 846 and 1155 bytes into a destination of size 512
+  251 |     snprintf(buf, sizeof(buf),
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~
+  252 |         "<div class='settings-group'>"
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  253 |         "<h3>&#128200; Minimum Amplitude</h3>"
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  254 |         "<div class='form-group'>"
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~
+  255 |         "<label>Minimum Amplitude (%%)</label>"
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  256 |         "<div class='input-wrapper'>"
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  257 |         "<input type='number' step='0.01' min='0' max='100' name='min_amp' id='min_amp' value='%.1f' required>"
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  258 |         "<span class='input-suffix'>%%</span>"
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  259 |         "</div></div>"
+      |         ~~~~~~~~~~~~~~
+  260 |         "<div class='form-group'>"
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~
+  261 |         "<button type='button' onclick='setMinAmp()' class='btn' "
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  262 |         "style='background:rgba(59,130,246,0.1);color:#3b82f6;border:2px solid #3b82f6;width:100%%'>"
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  263 |         "&#9889; Set Minimum Amplitude Now</button>"
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  264 |         "<small>Sets DAC to current minimum value immediately</small>"
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  265 |         "</div>"
+      |         ~~~~~~~~
+  266 |         "<div class='form-group'>"
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~
+  267 |         "<button type='button' onclick='saveMinAmp()' class='btn' "
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  268 |         "style='background:rgba(6,214,160,0.1);color:#06d6a0;border:2px solid #06d6a0;width:100%%'>"
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  269 |         "&#128190; Save Minimum Amplitude</button>"
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  270 |         "<small>Saves minimum value to settings</small>"
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  271 |         "</div></div>",
+      |         ~~~~~~~~~~~~~~~
+  272 |         ctx->settings.min_amp_pct);
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/web_pages.c: In function 'web_send_speed_page':
+C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/web_pages.c:401:13: error: '' required><span class='inpu...' directive output truncated writing 238 bytes into a region of size 70 [-Werror=format-truncation=]
+  401 |             "<div class='settings-group'>"
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/web_pages.c:414:37: note: format string is defined here
+  412 |             "<input type='number' step='1' min='10' max='5000' name='%s_release' value='%lu' required>"
+      |                                                                                            ~~~~~~~~~~~~
+  413 |             "<span class='input-suffix'>ms</span>"
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  414 |             "</div><small>Whole number (10-5000 ms)</small></div>"
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  415 |             "<div class='form-group'>"
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~
+  416 |             "<label>Maximum Amplitude</label>"
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  417 |             "<div class='input-wrapper'>"
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  418 |             "<input type='number' step='0.1' min='0' max='100' name='%s_max_amp' value='%.1f' required>"
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/main/web_pages.c:400:9: note: 'snprintf' output 808 or more bytes into a destination of size 512
+  400 |         snprintf(buf, sizeof(buf),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~
+  401 |             "<div class='settings-group'>"
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  402 |             "<h3>&#9881; %s</h3>"
+      |             ~~~~~~~~~~~~~~~~~~~~~
+  403 |             "<div class='form-group'>"
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~
+  404 |             "<label>Pull Time</label>"
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~
+  405 |             "<div class='input-wrapper'>"
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  406 |             "<input type='number' step='1' min='10' max='5000' name='%s_pull' value='%lu' required>"
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  407 |             "<span class='input-suffix'>ms</span>"
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  408 |             "</div><small>Whole number (10-5000 ms)</small></div>"
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  409 |             "<div class='form-group'>"
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~
+  410 |             "<label>Release Time</label>"
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  411 |             "<div class='input-wrapper'>"
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  412 |             "<input type='number' step='1' min='10' max='5000' name='%s_release' value='%lu' required>"
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  413 |             "<span class='input-suffix'>ms</span>"
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  414 |             "</div><small>Whole number (10-5000 ms)</small></div>"
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  415 |             "<div class='form-group'>"
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~
+  416 |             "<label>Maximum Amplitude</label>"
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  417 |             "<div class='input-wrapper'>"
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  418 |             "<input type='number' step='0.1' min='0' max='100' name='%s_max_amp' value='%.1f' required>"
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  419 |             "<span class='input-suffix'>%%</span>"
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  420 |             "</div><small>Decimal allowed (0.0-100.0%%)</small></div>"
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  421 |             "</div>",
+      |             ~~~~~~~~~
+  422 |             profile_names[i],
+      |             ~~~~~~~~~~~~~~~~~
+  423 |             param_prefixes[i], (unsigned long)ctx->settings.speeds[i].pull_ms,
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  424 |             param_prefixes[i], (unsigned long)ctx->settings.speeds[i].release_ms,
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  425 |             param_prefixes[i], ctx->settings.speeds[i].max_amp_pct);
+
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+cc1.exe: some warnings being treated as errors
+
+ninja: build stopped: subcommand failed.
+
+idf.py : ninja failed with 
+exit code 1, output of the 
+command is in the C:\Users\
+ProEmbSys\esp\TVM_Pankha_Co
+ntroller_01-APR-2026\build\
+log\idf_py_stderr_output_19
+388 and C:\Users\ProEmbSys\
+esp\TVM_Pankha_Controller_0
+1-APR-2026\build\log\idf_py
+_stdout_output_19388
+At line:1 char:53
++ ... ssif\frameworks\esp-i
+df-v5.5.1\export.ps1 ; 
+idf.py build 2>&1 | Out-F 
+...
++                          
+                       
+~~~~~~~~~~~~~~~~~
+    + CategoryInfo         
+     : NotSpecified: (nin  
+  ja failed wi...ut_outp   
+ ut_19388:String) [], R    
+emoteException
+    + FullyQualifiedErrorI 
+   d : NativeCommandError
+ 

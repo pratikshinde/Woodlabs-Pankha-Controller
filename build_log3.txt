@@ -1,0 +1,67 @@
+﻿Executing action: all (aliases: build)
+Running ninja in directory C:\Users\ProEmbSys\esp\TVM_Pankha_Controller_01-APR-2026\build
+Executing "ninja all"...
+[1/15] Performing build step for 'bootloader'
+
+[1/1] C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Users\ProEmbSys\esp\TVM_Pankha_Controller_01-APR-2026\build\bootloader\esp-idf\esptool_py && C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe C:/Espressif/frameworks/esp-idf-v5.5.1/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x1000 C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/build/bootloader/bootloader.bin"
+
+
+Bootloader binary size 0x6680 bytes. 0x980 bytes (8%) free.
+
+
+
+[2/15] No install step for 'bootloader'
+
+[3/15] Completed 'bootloader'
+
+[4/15] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/gpio_control.c.obj
+
+[5/15] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/ir_remote.c.obj
+
+[6/15] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/nvs_settings.c.obj
+
+[7/15] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/waveform.c.obj
+
+[8/15] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/main.c.obj
+
+[9/15] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/web_pages.c.obj
+
+[10/15] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/web_server.c.obj
+
+[11/15] Linking C static library esp-idf\main\libmain.a
+
+[12/15] Generating esp-idf/esp_system/ld/sections.ld
+
+[13/15] Linking CXX executable TVM_Pankha_Controller_01-APR-2026.elf
+
+[14/15] Generating binary image from built executable
+
+esptool.py v4.11.dev1
+
+
+Creating esp32 image...
+
+
+Merged 2 ELF sections
+
+
+Successfully created esp32 image.
+
+
+Generated C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/build/TVM_Pankha_Controller_01-APR-2026.bin
+
+[15/15] C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Users\ProEmbSys\esp\TVM_Pankha_Controller_01-APR-2026\build\esp-idf\esptool_py && C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe C:/Espressif/frameworks/esp-idf-v5.5.1/components/partition_table/check_sizes.py --offset 0x8000 partition --type app C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/build/partition_table/partition-table.bin C:/Users/ProEmbSys/esp/TVM_Pankha_Controller_01-APR-2026/build/TVM_Pankha_Controller_01-APR-2026.bin"
+
+TVM_Pankha_Controller_01-APR-2026.bin binary size 0xd7450 bytes. Smallest app partition is 0x100000 bytes. 0x28bb0 bytes (16%) free.
+
+
+
+
+Project build complete. To flash, run:
+ idf.py flash
+or
+ idf.py -p PORT flash
+or
+ python -m esptool --chip esp32 -b 460800 --before default_reset --after hard_reset write_flash --flash_mode dio --flash_size 2MB --flash_freq 40m 0x1000 build\bootloader\bootloader.bin 0x8000 build\partition_table\partition-table.bin 0x10000 build\TVM_Pankha_Controller_01-APR-2026.bin
+or from the "C:\Users\ProEmbSys\esp\TVM_Pankha_Controller_01-APR-2026\build" directory
+ python -m esptool --chip esp32 -b 460800 --before default_reset --after hard_reset write_flash "@flash_args"
