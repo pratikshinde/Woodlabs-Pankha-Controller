@@ -34,6 +34,21 @@
 
 static const char *TAG = "MAIN";
 
+/* One-shot task to handle the 5-second motor power delay during shutdown */
+static void relay_off_delay_task(void *arg)
+{
+    vTaskDelay(pdMS_TO_TICKS(5000));
+    
+    xSemaphoreTake(g_ctx.mutex, portMAX_DELAY);
+    if (g_ctx.state == PANKHA_STATE_OFF) {
+        relay_set(false);
+        ESP_LOGI(TAG, "Soft Shutdown: Motor relay switched OFF after 5s delay");
+    }
+    xSemaphoreGive(g_ctx.mutex);
+    
+    vTaskDelete(NULL);
+}
+
 /* ======================== WIFI CREDENTIALS ======================== */
 #define WIFI_SSID     "TVM Pakha Controller"
 #define WIFI_PASSWORD "Pakha@123"
@@ -45,7 +60,7 @@ static pankha_ctx_t g_ctx;
 
 static void enter_state_off(void)
 {
-    ESP_LOGI(TAG, ">>> STATE: OFF (Motor OFF, Clutch MIN)");
+    ESP_LOGI(TAG, ">>> Soft Shutdown initiated: Stopping waveform, Clutch MIN (5s delay)...");
     waveform_stop(&g_ctx);
     
     xSemaphoreTake(g_ctx.mutex, portMAX_DELAY);
@@ -56,9 +71,12 @@ static void enter_state_off(void)
     g_ctx.auto_off_start_us = 0;
     xSemaphoreGive(g_ctx.mutex);
 
-    relay_set(false);           /* Power to motor OFF */
-    dac_mcp4725_set_voltage(min_v); /* Clutch at minimum amplitude */
+    /* Keep relay ON for now, but set clutch to min */
+    dac_mcp4725_set_voltage(min_v);
     led_builtin_set(false);
+
+    /* Spawn background task to turn off relay after 5s */
+    xTaskCreate(relay_off_delay_task, "relay_off_tmr", 2048, NULL, 5, NULL);
 }
 
 static void enter_state_balance(void)
