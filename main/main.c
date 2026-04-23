@@ -407,12 +407,10 @@ void app_main(void)
 
     if (g_ctx.config_mode) {
         ESP_LOGI(TAG, "Starting in CONFIGURATION mode");
-        g_ctx.state = PANKHA_STATE_BALANCE;
-        dac_mcp4725_set_voltage(min_v);
+        enter_state_balance();
     } else {
-        ESP_LOGI(TAG, "Starting in RUN mode");
-        g_ctx.state = PANKHA_STATE_RUNNING;
-        waveform_apply_speed(&g_ctx, 1);
+        ESP_LOGI(TAG, "Starting in BALANCE mode (Power-on default)");
+        enter_state_balance();
     }
 
     /* --- Create FreeRTOS tasks --- */
@@ -423,10 +421,7 @@ void app_main(void)
     xTaskCreatePinnedToCore(config_led_task,  "config_led",   1024, NULL,    2, NULL, 0);
     xTaskCreatePinnedToCore(auto_off_task,    "auto_off",     4096, NULL,    3, NULL, 0);
 
-    /* --- Start waveform if in run mode --- */
-    if (!g_ctx.config_mode) {
-        waveform_start(&g_ctx);
-    }
+    /* Waveform will be started by user interaction (IR/Button) */
 
     ESP_LOGI(TAG, "========================================");
     ESP_LOGI(TAG, "  System ready.  Mode: %s",
