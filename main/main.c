@@ -218,7 +218,6 @@ static void button_task(void *arg)
             } else {
                 /* Entering Run mode */
                 xSemaphoreTake(g_ctx.mutex, portMAX_DELAY);
-                pankha_state_t cur = g_ctx.state;
                 int spd = g_ctx.current_speed;
                 g_ctx.last_interaction_us = esp_timer_get_time(); /* Track activity */
                 xSemaphoreGive(g_ctx.mutex);
