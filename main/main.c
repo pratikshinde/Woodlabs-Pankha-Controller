@@ -34,6 +34,14 @@
 
 static const char *TAG = "MAIN";
 
+
+/* ======================== WIFI CREDENTIALS ======================== */
+#define WIFI_SSID     "TVM Pakha Controller"
+#define WIFI_PASSWORD "Pakha@123"
+
+/* ======================== GLOBAL CONTEXT ======================== */
+static pankha_ctx_t g_ctx;
+
 /* One-shot task to handle the 5-second motor power delay during shutdown */
 static void relay_off_delay_task(void *arg)
 {
@@ -48,13 +56,6 @@ static void relay_off_delay_task(void *arg)
     
     vTaskDelete(NULL);
 }
-
-/* ======================== WIFI CREDENTIALS ======================== */
-#define WIFI_SSID     "TVM Pakha Controller"
-#define WIFI_PASSWORD "Pakha@123"
-
-/* ======================== GLOBAL CONTEXT ======================== */
-static pankha_ctx_t g_ctx;
 
 /* ======================== STATE TRANSITIONS ======================== */
 
