@@ -390,12 +390,12 @@ void app_main(void)
     ESP_LOGI(TAG, "Starting web server...");
     ESP_ERROR_CHECK(web_server_start(&g_ctx));
 
-    /* --- Startup sequence (Req 1) ---
-     * On power-on: switch relay ON, provide min amplitude to clutch, 
+    /* --- Startup sequence (Req 1 & 6) ---
+     * Initialize hardware to OFF state (Motor OFF, Clutch MIN)
      * and wait 3 seconds before allowing IR interaction.
      */
-    ESP_LOGI(TAG, "Power-on sequence: Relay ON, Clutch MIN (3s guard)...");
-    relay_set(true);
+    ESP_LOGI(TAG, "Initialization: Motor OFF, Clutch MIN (3s guard)...");
+    relay_set(false);
     uint16_t min_v = (uint16_t)(MAX_DAC_VALUE * g_ctx.min_amp_pct / 100.0f);
     dac_mcp4725_set_voltage(min_v);
     vTaskDelay(pdMS_TO_TICKS(3000)); 
@@ -407,10 +407,10 @@ void app_main(void)
 
     if (g_ctx.config_mode) {
         ESP_LOGI(TAG, "Starting in CONFIGURATION mode");
-        enter_state_balance();
+        enter_state_balance(); /* Config mode uses BALANCE for safety */
     } else {
-        ESP_LOGI(TAG, "Starting in BALANCE mode (Power-on default)");
-        enter_state_balance();
+        ESP_LOGI(TAG, "Starting in OFF mode (Power-on default)");
+        enter_state_off();
     }
 
     /* --- Create FreeRTOS tasks --- */
