@@ -90,6 +90,7 @@ typedef struct {
     /* --- Auto-off timer --- */
     int                    auto_off_hours;     /* 0=disabled, 1, 2, or 3 hours */
     int64_t                auto_off_start_us;  /* esp_timer_get_time() when timer was set */
+    int64_t                last_interaction_us;/* Last time user interacted with the device */
 
     /* --- FreeRTOS primitives --- */
     SemaphoreHandle_t      mutex;

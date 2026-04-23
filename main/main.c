@@ -45,18 +45,20 @@ static pankha_ctx_t g_ctx;
 
 static void enter_state_off(void)
 {
-    ESP_LOGI(TAG, ">>> STATE: OFF");
+    ESP_LOGI(TAG, ">>> STATE: OFF (Motor OFF, Clutch MIN)");
     waveform_stop(&g_ctx);
-    dac_mcp4725_set_voltage(0);
-    relay_set(false);
-    led_builtin_set(false);
-
+    
     xSemaphoreTake(g_ctx.mutex, portMAX_DELAY);
     g_ctx.state = PANKHA_STATE_OFF;
+    uint16_t min_v = (uint16_t)(MAX_DAC_VALUE * g_ctx.min_amp_pct / 100.0f);
     /* Cancel any active auto-off timer */
     g_ctx.auto_off_hours = 0;
     g_ctx.auto_off_start_us = 0;
     xSemaphoreGive(g_ctx.mutex);
+
+    relay_set(false);           /* Power to motor OFF */
+    dac_mcp4725_set_voltage(min_v); /* Clutch at minimum amplitude */
+    led_builtin_set(false);
 }
 
 static void enter_state_balance(void)
@@ -94,67 +96,70 @@ static void handle_ir_command(ir_command_t cmd)
     xSemaphoreTake(g_ctx.mutex, portMAX_DELAY);
     pankha_state_t cur = g_ctx.state;
     int speed = g_ctx.current_speed;
+    g_ctx.last_interaction_us = esp_timer_get_time(); /* Track activity */
     xSemaphoreGive(g_ctx.mutex);
 
     switch (cmd) {
 
     case IR_CMD_POWER:
-        /* Power toggle: RUNNING → BALANCE → OFF → BALANCE */
-        switch (cur) {
-        case PANKHA_STATE_RUNNING:
+        /* Power button logic: 
+         * If OFF -> go to BALANCE (Motor ON, Clutch Min)
+         * If BALANCE or RUNNING -> go to OFF (Motor OFF, Clutch Min)
+         */
+        if (cur == PANKHA_STATE_OFF) {
             enter_state_balance();
-            break;
-        case PANKHA_STATE_BALANCE:
+        } else {
             enter_state_off();
-            break;
-        case PANKHA_STATE_OFF:
-            enter_state_balance();
-            break;
         }
         break;
 
     case IR_CMD_SPEED_UP:
+        /* Speed UP: clamp at 3 */
         if (speed < 3) {
             speed++;
+            waveform_apply_speed(&g_ctx, speed);
+            ESP_LOGI(TAG, "IR: Speed UP → Profile %d", speed);
         } else {
-            speed = 1;  /* wrap around */
+            ESP_LOGD(TAG, "IR: Speed UP ignored (already at max)");
         }
-        waveform_apply_speed(&g_ctx, speed);
-        ESP_LOGI(TAG, "IR: Speed UP → Profile %d", speed);
         break;
 
     case IR_CMD_SPEED_DOWN:
+        /* Speed DOWN: clamp at 1 */
         if (speed > 1) {
             speed--;
+            waveform_apply_speed(&g_ctx, speed);
+            ESP_LOGI(TAG, "IR: Speed DOWN → Profile %d", speed);
         } else {
-            speed = 3;  /* wrap around */
+            ESP_LOGD(TAG, "IR: Speed DOWN ignored (already at min)");
         }
-        waveform_apply_speed(&g_ctx, speed);
-        ESP_LOGI(TAG, "IR: Speed DOWN → Profile %d", speed);
         break;
 
     case IR_CMD_OSCILLATION:
-        /* Toggle waveform: BALANCE ↔ RUNNING */
+        /* Oscillation logic:
+         * If moving -> return to BALANCE (Clutch Min)
+         * Otherwise -> START at Speed Profile 1
+         */
         if (cur == PANKHA_STATE_RUNNING) {
             enter_state_balance();
-            ESP_LOGI(TAG, "IR: Oscillation → STOP (balance)");
-        } else if (cur == PANKHA_STATE_BALANCE) {
-            enter_state_running();
-            ESP_LOGI(TAG, "IR: Oscillation → START");
+            ESP_LOGI(TAG, "IR: Oscillation → STOP (Clutch Min)");
         } else {
-            ESP_LOGW(TAG, "IR: Oscillation ignored (state=OFF)");
+            /* Force Speed 1 on start */
+            waveform_apply_speed(&g_ctx, 1);
+            enter_state_running();
+            ESP_LOGI(TAG, "IR: Oscillation → START (Speed 1)");
         }
         break;
 
     case IR_CMD_TIMER_UP:
-        /* Cycle UP: OFF→1→2→3→OFF */
+        /* Timer steps: OFF -> 3 -> 6 -> 9 -> 12 -> OFF */
         xSemaphoreTake(g_ctx.mutex, portMAX_DELAY);
-        if (g_ctx.auto_off_hours >= 3) {
+        if (g_ctx.auto_off_hours >= 12) {
             g_ctx.auto_off_hours = 0;
             g_ctx.auto_off_start_us = 0;
             ESP_LOGI(TAG, "IR: Auto-off timer DISABLED");
         } else {
-            g_ctx.auto_off_hours++;
+            g_ctx.auto_off_hours += 3;
             g_ctx.auto_off_start_us = esp_timer_get_time();
             ESP_LOGI(TAG, "IR: Auto-off timer set to %d hour(s)", g_ctx.auto_off_hours);
         }
@@ -162,14 +167,14 @@ static void handle_ir_command(ir_command_t cmd)
         break;
 
     case IR_CMD_TIMER_DOWN:
-        /* Cycle DOWN: OFF→3→2→1→OFF */
+        /* Timer cycle down: OFF -> 12 -> 9 -> 6 -> 3 -> OFF */
         xSemaphoreTake(g_ctx.mutex, portMAX_DELAY);
         if (g_ctx.auto_off_hours <= 0) {
-            g_ctx.auto_off_hours = 3;
+            g_ctx.auto_off_hours = 12;
             g_ctx.auto_off_start_us = esp_timer_get_time();
-            ESP_LOGI(TAG, "IR: Auto-off timer set to 3 hour(s)");
+            ESP_LOGI(TAG, "IR: Auto-off timer set to 12 hour(s)");
         } else {
-            g_ctx.auto_off_hours--;
+            g_ctx.auto_off_hours -= 3;
             if (g_ctx.auto_off_hours == 0) {
                 g_ctx.auto_off_start_us = 0;
                 ESP_LOGI(TAG, "IR: Auto-off timer DISABLED");
@@ -213,7 +218,9 @@ static void button_task(void *arg)
             } else {
                 /* Entering Run mode */
                 xSemaphoreTake(g_ctx.mutex, portMAX_DELAY);
+                pankha_state_t cur = g_ctx.state;
                 int spd = g_ctx.current_speed;
+                g_ctx.last_interaction_us = esp_timer_get_time(); /* Track activity */
                 xSemaphoreGive(g_ctx.mutex);
                 waveform_apply_speed(&g_ctx, spd > 0 ? spd : 1);
                 waveform_start(&g_ctx);
@@ -270,32 +277,55 @@ static void ir_dispatch_task(void *arg)
 
 static void auto_off_task(void *arg)
 {
-    ESP_LOGI(TAG, "Auto-off timer task started");
+    ESP_LOGI(TAG, "Auto-off & Heartbeat task started");
+    int heartbeat_cnt = 0;
 
     while (1) {
         vTaskDelay(pdMS_TO_TICKS(1000));  /* Check every second */
+        heartbeat_cnt++;
 
         xSemaphoreTake(g_ctx.mutex, portMAX_DELAY);
         int hours = g_ctx.auto_off_hours;
         int64_t start = g_ctx.auto_off_start_us;
+        int64_t last_act = g_ctx.last_interaction_us;
         pankha_state_t state = g_ctx.state;
         xSemaphoreGive(g_ctx.mutex);
 
-        if (hours > 0 && start > 0 && state != PANKHA_STATE_OFF) {
-            int64_t elapsed_us = esp_timer_get_time() - start;
-            int64_t target_us = (int64_t)hours * 3600LL * 1000000LL;
+        int64_t now = esp_timer_get_time();
 
-            if (elapsed_us >= target_us) {
-                ESP_LOGI(TAG, "Auto-off timer expired (%d hour(s)). Powering OFF.", hours);
+        /* 1. Check Inactivity Timeout (5 mins = 300s) 
+         * Specifically for BALANCE state where motor is on but idle.
+         */
+        if (state == PANKHA_STATE_BALANCE) {
+            int64_t idle_s = (now - last_act) / 1000000;
+            if (idle_s >= 300) {
+                ESP_LOGI(TAG, "Inactivity timeout (5 mins) in BALANCE state");
                 enter_state_off();
-            } else {
-                /* Log remaining time every 5 minutes */
-                int64_t remaining_s = (target_us - elapsed_us) / 1000000LL;
-                if (remaining_s % 300 == 0 && remaining_s > 0) {
-                    ESP_LOGI(TAG, "Auto-off: %lld min remaining",
-                             (long long)(remaining_s / 60));
-                }
+                continue; /* State changed, skip further checks this loop */
             }
+        }
+
+        /* 2. Check Auto-off Timer (3, 6, 9, 12 hours) */
+        if (hours > 0 && start > 0) {
+            int64_t elapsed_s = (now - start) / 1000000;
+            if (elapsed_s >= (hours * 3600)) {
+                ESP_LOGI(TAG, "Auto-off timer expired (%d hours)", hours);
+                enter_state_off();
+            }
+        }
+
+        /* 3. Periodic Heartbeat Log (Every 2 seconds) */
+        if (heartbeat_cnt >= 2) {
+            heartbeat_cnt = 0;
+            const char *state_str = (state == PANKHA_STATE_OFF) ? "OFF" :
+                                    (state == PANKHA_STATE_BALANCE) ? "BALANCE" : "RUNNING";
+            
+            int64_t idle_s = (state == PANKHA_STATE_BALANCE) ? (now - last_act) / 1000000 : 0;
+            int64_t timer_rem_s = (hours > 0) ? (hours * 3600) - ((now - start) / 1000000) : 0;
+            
+            ESP_LOGI("HEARTBEAT", "State: %s | Speed: %d | Timer: %dh (%llds rem) | Idle: %llds | Heap: %lu B",
+                     state_str, g_ctx.current_speed, hours, timer_rem_s, idle_s, 
+                     (unsigned long)esp_get_free_heap_size());
         }
     }
 }
@@ -360,18 +390,15 @@ void app_main(void)
     ESP_LOGI(TAG, "Starting web server...");
     ESP_ERROR_CHECK(web_server_start(&g_ctx));
 
-    /* --- 30-second startup hold (relay ON, DAC at min) ---
-     * Required for motor stabilisation before waveform begins.
-     * Web UI is reachable during this hold — user can connect and see the dashboard.
+    /* --- Startup sequence (Req 1) ---
+     * On power-on: switch relay ON, provide min amplitude to clutch, 
+     * and wait 3 seconds before allowing IR interaction.
      */
-    ESP_LOGI(TAG, "Startup hold: relay ON, DAC at min amplitude (30s)...");
+    ESP_LOGI(TAG, "Power-on sequence: Relay ON, Clutch MIN (3s guard)...");
     relay_set(true);
     uint16_t min_v = (uint16_t)(MAX_DAC_VALUE * g_ctx.min_amp_pct / 100.0f);
-    int64_t hold_start = esp_timer_get_time();
-    while ((esp_timer_get_time() - hold_start) < 30000000LL) {  /* 30 seconds */
-        dac_mcp4725_set_voltage(min_v);
-        vTaskDelay(pdMS_TO_TICKS(100));
-    }
+    dac_mcp4725_set_voltage(min_v);
+    vTaskDelay(pdMS_TO_TICKS(3000)); 
 
     /* --- Check initial mode (button state at boot) --- */
     vTaskDelay(pdMS_TO_TICKS(100));
