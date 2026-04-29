@@ -149,8 +149,14 @@ void waveform_task(void *arg)
         /* Waveform stopped — go to idle */
         led_pull_set(false);
         led_release_set(false);
-        dac_mcp4725_set_voltage(params.min_v);
-        ESP_LOGI(TAG, "Waveform stopped, DAC at min");
+        
+        xSemaphoreTake(ctx->mutex, portMAX_DELAY);
+        bool in_cfg = ctx->config_mode;
+        uint16_t target_v = in_cfg ? 0 : params.min_v;
+        xSemaphoreGive(ctx->mutex);
+        
+        dac_mcp4725_set_voltage(target_v);
+        ESP_LOGI(TAG, "Waveform stopped, DAC at %u %s", target_v, in_cfg ? "(Config Mode)" : "");
     }
 }
 
@@ -177,8 +183,9 @@ void waveform_apply_speed(pankha_ctx_t *ctx, int profile)
     ctx->current_speed    = profile;
     ctx->pull_time_ms     = ctx->settings.speeds[idx].pull_ms;
     ctx->release_time_ms  = ctx->settings.speeds[idx].release_ms;
+    ctx->min_amp_pct      = ctx->settings.speeds[idx].min_amp_pct;
     ctx->max_amp_pct      = ctx->settings.speeds[idx].max_amp_pct;
-    /* min_amp_pct stays from settings (shared across profiles) */
+    /* min_amp_pct is now per-profile */
     xSemaphoreGive(ctx->mutex);
 
     /* Signal waveform task to reload params (if running) */

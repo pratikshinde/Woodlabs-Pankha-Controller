@@ -14,6 +14,7 @@ static const char *TAG = "MCP4725";
 static i2c_master_dev_handle_t s_dev_handle = NULL;
 static SemaphoreHandle_t       s_mutex      = NULL;
 static int64_t                 s_last_err_log_us = -20000000LL;  /* Rate-limit error logging */
+static bool                    s_has_error = false;
 
 esp_err_t dac_mcp4725_init(int sda_gpio, int scl_gpio, uint8_t i2c_addr)
 {
@@ -85,13 +86,21 @@ esp_err_t dac_mcp4725_set_voltage(uint16_t value)
     xSemaphoreGive(s_mutex);
 
     if (ret != ESP_OK) {
+        s_has_error = true;
         /* Rate-limit error logging to once per 10 seconds to prevent serial flood */
         int64_t now = esp_timer_get_time();
         if ((now - s_last_err_log_us) > 10000000LL) {  /* 10 seconds */
             ESP_LOGW(TAG, "I2C transmit failed: %s (suppressing for 10s)", esp_err_to_name(ret));
             s_last_err_log_us = now;
         }
+    } else {
+        s_has_error = false;
     }
 
     return ret;
+}
+
+bool dac_mcp4725_has_error(void)
+{
+    return s_has_error;
 }

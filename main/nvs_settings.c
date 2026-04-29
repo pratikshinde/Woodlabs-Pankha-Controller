@@ -64,14 +64,17 @@ esp_err_t settings_load(pankha_settings_t *s)
     /* Speed profiles — stored directly in ms */
     if (nvs_get_u32(h, "s1_pull",  &u32) == ESP_OK) s->speeds[0].pull_ms    = u32;
     if (nvs_get_u32(h, "s1_rel",   &u32) == ESP_OK) s->speeds[0].release_ms = u32;
+    s->speeds[0].min_amp_pct = nvs_get_float(h, "s1_mamp", s->speeds[0].min_amp_pct);
     s->speeds[0].max_amp_pct = nvs_get_float(h, "s1_amp", s->speeds[0].max_amp_pct);
 
     if (nvs_get_u32(h, "s2_pull",  &u32) == ESP_OK) s->speeds[1].pull_ms    = u32;
     if (nvs_get_u32(h, "s2_rel",   &u32) == ESP_OK) s->speeds[1].release_ms = u32;
+    s->speeds[1].min_amp_pct = nvs_get_float(h, "s2_mamp", s->speeds[1].min_amp_pct);
     s->speeds[1].max_amp_pct = nvs_get_float(h, "s2_amp", s->speeds[1].max_amp_pct);
 
     if (nvs_get_u32(h, "s3_pull",  &u32) == ESP_OK) s->speeds[2].pull_ms    = u32;
     if (nvs_get_u32(h, "s3_rel",   &u32) == ESP_OK) s->speeds[2].release_ms = u32;
+    s->speeds[2].min_amp_pct = nvs_get_float(h, "s3_mamp", s->speeds[2].min_amp_pct);
     s->speeds[2].max_amp_pct = nvs_get_float(h, "s3_amp", s->speeds[2].max_amp_pct);
 
     /* Test cycles */
@@ -100,14 +103,17 @@ esp_err_t settings_save(const pankha_settings_t *s)
     /* Speed profiles */
     nvs_set_u32(h, "s1_pull",  s->speeds[0].pull_ms);
     nvs_set_u32(h, "s1_rel",   s->speeds[0].release_ms);
+    nvs_set_float(h, "s1_mamp", s->speeds[0].min_amp_pct);
     nvs_set_float(h, "s1_amp", s->speeds[0].max_amp_pct);
 
     nvs_set_u32(h, "s2_pull",  s->speeds[1].pull_ms);
     nvs_set_u32(h, "s2_rel",   s->speeds[1].release_ms);
+    nvs_set_float(h, "s2_mamp", s->speeds[1].min_amp_pct);
     nvs_set_float(h, "s2_amp", s->speeds[1].max_amp_pct);
 
     nvs_set_u32(h, "s3_pull",  s->speeds[2].pull_ms);
     nvs_set_u32(h, "s3_rel",   s->speeds[2].release_ms);
+    nvs_set_float(h, "s3_mamp", s->speeds[2].min_amp_pct);
     nvs_set_float(h, "s3_amp", s->speeds[2].max_amp_pct);
 
     /* Test cycles */
@@ -149,6 +155,10 @@ esp_err_t settings_save_speeds(const pankha_settings_t *s)
         nvs_set_u32(h, key_pull, s->speeds[i].pull_ms);
         nvs_set_u32(h, key_rel,  s->speeds[i].release_ms);
         nvs_set_float(h, key_amp, s->speeds[i].max_amp_pct);
+
+        char key_mamp[10];
+        snprintf(key_mamp, sizeof(key_mamp), "s%d_mamp", i + 1);
+        nvs_set_float(h, key_mamp, s->speeds[i].min_amp_pct);
     }
 
     nvs_commit(h);

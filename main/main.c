@@ -14,6 +14,7 @@
  *   OSCILLATION → Start/stop waveform (toggle BALANCE↔RUNNING)
  */
 #include <stdio.h>
+#include <string.h>
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "freertos/queue.h"
@@ -31,6 +32,7 @@
 #include "wifi_ap.h"
 #include "web_server.h"
 #include "dns_server.h"
+#include "buzzer.h"
 
 static const char *TAG = "MAIN";
 
@@ -43,6 +45,9 @@ static const char *TAG = "MAIN";
 static pankha_ctx_t g_ctx;
 
 /* One-shot task to handle the 5-second motor power delay during shutdown */
+static TaskHandle_t s_relay_off_task_handle = NULL;
+static TaskHandle_t s_startup_task_handle   = NULL;
+
 static void relay_off_delay_task(void *arg)
 {
     vTaskDelay(pdMS_TO_TICKS(5000));
@@ -54,12 +59,58 @@ static void relay_off_delay_task(void *arg)
     }
     xSemaphoreGive(g_ctx.mutex);
     
+    xSemaphoreTake(g_ctx.mutex, portMAX_DELAY);
+    s_relay_off_task_handle = NULL;
+    xSemaphoreGive(g_ctx.mutex);
     vTaskDelete(NULL);
+}
+
+static void startup_sequence_task(void *arg)
+{
+    ESP_LOGI(TAG, "Startup Sequence: Holding BALANCE for 10s...");
+    vTaskDelay(pdMS_TO_TICKS(10000));
+    
+    xSemaphoreTake(g_ctx.mutex, portMAX_DELAY);
+    bool still_bal = (g_ctx.state == PANKHA_STATE_BALANCE);
+    bool in_cfg    = g_ctx.config_mode;
+    xSemaphoreGive(g_ctx.mutex);
+
+    if (still_bal && !in_cfg) {
+        ESP_LOGI(TAG, "Startup Sequence: Transitioning to RUNNING");
+        enter_state_running();
+    } else {
+        ESP_LOGI(TAG, "Startup Sequence: Aborted (state changed or config mode active)");
+    }
+    
+    xSemaphoreTake(g_ctx.mutex, portMAX_DELAY);
+    s_startup_task_handle = NULL;
+    xSemaphoreGive(g_ctx.mutex);
+    vTaskDelete(NULL);
+}
+
+void start_startup_sequence(void)
+{
+    /* Cancel any pending startup sequence safely */
+    xSemaphoreTake(g_ctx.mutex, portMAX_DELAY);
+    TaskHandle_t startup_tmp = s_startup_task_handle;
+    s_startup_task_handle = NULL;
+    xSemaphoreGive(g_ctx.mutex);
+    if (startup_tmp != NULL) vTaskDelete(startup_tmp);
+
+    /* Cancel any pending relay-off task safely */
+    xSemaphoreTake(g_ctx.mutex, portMAX_DELAY);
+    TaskHandle_t off_tmp = s_relay_off_task_handle;
+    s_relay_off_task_handle = NULL;
+    xSemaphoreGive(g_ctx.mutex);
+    if (off_tmp != NULL) vTaskDelete(off_tmp);
+    
+    enter_state_balance();
+    xTaskCreate(startup_sequence_task, "startup_seq", 3072, NULL, 5, &s_startup_task_handle);
 }
 
 /* ======================== STATE TRANSITIONS ======================== */
 
-static void enter_state_off(void)
+void enter_state_off(void)
 {
     ESP_LOGI(TAG, ">>> Soft Shutdown initiated: Stopping waveform, Clutch MIN (5s delay)...");
     waveform_stop(&g_ctx);
@@ -76,14 +127,40 @@ static void enter_state_off(void)
     dac_mcp4725_set_voltage(min_v);
     led_builtin_set(false);
 
-    /* Spawn background task to turn off relay after 5s */
-    xTaskCreate(relay_off_delay_task, "relay_off_tmr", 2048, NULL, 5, NULL);
+    /* Cancel any pending startup sequence safely */
+    xSemaphoreTake(g_ctx.mutex, portMAX_DELAY);
+    TaskHandle_t startup_tmp = s_startup_task_handle;
+    s_startup_task_handle = NULL;
+    xSemaphoreGive(g_ctx.mutex);
+    if (startup_tmp != NULL && startup_tmp != xTaskGetCurrentTaskHandle()) {
+        vTaskDelete(startup_tmp);
+    }
+
+    /* Cancel any previous relay-off task safely and spawn a new one */
+    xSemaphoreTake(g_ctx.mutex, portMAX_DELAY);
+    TaskHandle_t off_tmp = s_relay_off_task_handle;
+    s_relay_off_task_handle = NULL;
+    xSemaphoreGive(g_ctx.mutex);
+    if (off_tmp != NULL && off_tmp != xTaskGetCurrentTaskHandle()) {
+        vTaskDelete(off_tmp);
+    }
+    
+    xTaskCreate(relay_off_delay_task, "relay_off_tmr", 2048, NULL, 5, &s_relay_off_task_handle);
 }
 
-static void enter_state_balance(void)
+void enter_state_balance(void)
 {
     ESP_LOGI(TAG, ">>> STATE: BALANCE");
     waveform_stop(&g_ctx);
+
+    /* Cancel relay-off task if it was pending (user turned fan back on quickly) */
+    xSemaphoreTake(g_ctx.mutex, portMAX_DELAY);
+    TaskHandle_t off_tmp = s_relay_off_task_handle;
+    s_relay_off_task_handle = NULL;
+    xSemaphoreGive(g_ctx.mutex);
+    if (off_tmp != NULL) {
+        vTaskDelete(off_tmp);
+    }
 
     xSemaphoreTake(g_ctx.mutex, portMAX_DELAY);
     g_ctx.state = PANKHA_STATE_BALANCE;
@@ -94,9 +171,18 @@ static void enter_state_balance(void)
     dac_mcp4725_set_voltage(min_v);
 }
 
-static void enter_state_running(void)
+void enter_state_running(void)
 {
     ESP_LOGI(TAG, ">>> STATE: RUNNING");
+
+    /* Cancel any pending startup sequence safely */
+    xSemaphoreTake(g_ctx.mutex, portMAX_DELAY);
+    TaskHandle_t startup_tmp = s_startup_task_handle;
+    s_startup_task_handle = NULL;
+    xSemaphoreGive(g_ctx.mutex);
+    if (startup_tmp != NULL && startup_tmp != xTaskGetCurrentTaskHandle()) {
+        vTaskDelete(startup_tmp);
+    }
 
     xSemaphoreTake(g_ctx.mutex, portMAX_DELAY);
     g_ctx.state = PANKHA_STATE_RUNNING;
@@ -126,10 +212,11 @@ static void handle_ir_command(ir_command_t cmd)
          * If BALANCE or RUNNING -> go to OFF (Motor OFF, Clutch Min)
          */
         if (cur == PANKHA_STATE_OFF) {
-            enter_state_balance();
+            start_startup_sequence();
         } else {
             enter_state_off();
         }
+        buzzer_queue_beep(&g_ctx, 1);
         break;
 
     case IR_CMD_SPEED_UP:
@@ -138,6 +225,7 @@ static void handle_ir_command(ir_command_t cmd)
             speed++;
             waveform_apply_speed(&g_ctx, speed);
             ESP_LOGI(TAG, "IR: Speed UP → Profile %d", speed);
+            buzzer_queue_beep(&g_ctx, speed);
         } else {
             ESP_LOGD(TAG, "IR: Speed UP ignored (already at max)");
         }
@@ -149,6 +237,7 @@ static void handle_ir_command(ir_command_t cmd)
             speed--;
             waveform_apply_speed(&g_ctx, speed);
             ESP_LOGI(TAG, "IR: Speed DOWN → Profile %d", speed);
+            buzzer_queue_beep(&g_ctx, speed);
         } else {
             ESP_LOGD(TAG, "IR: Speed DOWN ignored (already at min)");
         }
@@ -168,6 +257,7 @@ static void handle_ir_command(ir_command_t cmd)
             enter_state_running();
             ESP_LOGI(TAG, "IR: Oscillation → START (Speed 1)");
         }
+        buzzer_queue_beep(&g_ctx, 1);
         break;
 
     case IR_CMD_TIMER_UP:
@@ -177,11 +267,14 @@ static void handle_ir_command(ir_command_t cmd)
             g_ctx.auto_off_hours = 0;
             g_ctx.auto_off_start_us = 0;
             ESP_LOGI(TAG, "IR: Auto-off timer DISABLED");
+            /* Optionally feedback for disable? User didn't specify. 
+               Maybe a single beep or no beep. For now, following timer rules. */
         } else {
             g_ctx.auto_off_hours += 3;
             g_ctx.auto_off_start_us = esp_timer_get_time();
             ESP_LOGI(TAG, "IR: Auto-off timer set to %d hour(s)", g_ctx.auto_off_hours);
         }
+        buzzer_queue_beep(&g_ctx, g_ctx.auto_off_hours);
         xSemaphoreGive(g_ctx.mutex);
         break;
 
@@ -202,6 +295,7 @@ static void handle_ir_command(ir_command_t cmd)
                 ESP_LOGI(TAG, "IR: Auto-off timer set to %d hour(s)", g_ctx.auto_off_hours);
             }
         }
+        buzzer_queue_beep(&g_ctx, g_ctx.auto_off_hours);
         xSemaphoreGive(g_ctx.mutex);
         break;
 
@@ -229,10 +323,12 @@ static void button_task(void *arg)
                 /* Entering Configuration mode */
                 waveform_stop(&g_ctx);
                 xSemaphoreTake(g_ctx.mutex, portMAX_DELAY);
-                uint16_t min_v = (uint16_t)(MAX_DAC_VALUE * g_ctx.min_amp_pct / 100.0f);
                 g_ctx.state = PANKHA_STATE_BALANCE;
+                g_ctx.auto_off_hours = 0;
+                g_ctx.auto_off_start_us = 0;
                 xSemaphoreGive(g_ctx.mutex);
-                dac_mcp4725_set_voltage(min_v);
+                relay_set(true);
+                dac_mcp4725_set_voltage(0); /* Zero tension for safe tuning */
                 ESP_LOGI(TAG, "=== CONFIGURATION MODE ===");
             } else {
                 /* Entering Run mode */
@@ -307,14 +403,17 @@ static void auto_off_task(void *arg)
         int64_t start = g_ctx.auto_off_start_us;
         int64_t last_act = g_ctx.last_interaction_us;
         pankha_state_t state = g_ctx.state;
+        int cur_speed = g_ctx.current_speed;
+        bool config = g_ctx.config_mode;
         xSemaphoreGive(g_ctx.mutex);
 
         int64_t now = esp_timer_get_time();
 
         /* 1. Check Inactivity Timeout (5 mins = 300s) 
          * Specifically for BALANCE state where motor is on but idle.
+         * DISABLED in Configuration Mode.
          */
-        if (state == PANKHA_STATE_BALANCE) {
+        if (state == PANKHA_STATE_BALANCE && !config) {
             int64_t idle_s = (now - last_act) / 1000000;
             if (idle_s >= 300) {
                 ESP_LOGI(TAG, "Inactivity timeout (5 mins) in BALANCE state");
@@ -335,14 +434,16 @@ static void auto_off_task(void *arg)
         /* 3. Periodic Heartbeat Log (Every 2 seconds) */
         if (heartbeat_cnt >= 2) {
             heartbeat_cnt = 0;
-            const char *state_str = (state == PANKHA_STATE_OFF) ? "OFF" :
+            const char *state_str = config ? "CONFIG" :
+                                    (state == PANKHA_STATE_OFF) ? "OFF" :
                                     (state == PANKHA_STATE_BALANCE) ? "BALANCE" : "RUNNING";
             
-            int64_t idle_s = (state == PANKHA_STATE_BALANCE) ? (now - last_act) / 1000000 : 0;
+            int64_t idle_s = (state == PANKHA_STATE_BALANCE && !config) ? (now - last_act) / 1000000 : 0;
             int64_t timer_rem_s = (hours > 0) ? (hours * 3600) - ((now - start) / 1000000) : 0;
+            if (timer_rem_s < 0) timer_rem_s = 0;
             
             ESP_LOGI("HEARTBEAT", "State: %s | Speed: %d | Timer: %dh (%llds rem) | Idle: %llds | Heap: %lu B",
-                     state_str, g_ctx.current_speed, hours, timer_rem_s, idle_s, 
+                     state_str, cur_speed, hours, timer_rem_s, idle_s, 
                      (unsigned long)esp_get_free_heap_size());
         }
     }
@@ -361,6 +462,9 @@ void app_main(void)
     g_ctx.mutex          = xSemaphoreCreateMutex();
     g_ctx.waveform_events = xEventGroupCreate();
     g_ctx.ir_cmd_queue   = xQueueCreate(8, sizeof(ir_command_t));
+    configASSERT(g_ctx.mutex);
+    configASSERT(g_ctx.waveform_events);
+    configASSERT(g_ctx.ir_cmd_queue);
     g_ctx.state          = PANKHA_STATE_OFF;
     g_ctx.config_mode    = false;
     g_ctx.current_speed  = 1;
@@ -370,11 +474,11 @@ void app_main(void)
     ESP_ERROR_CHECK(nvs_settings_init());
     settings_load(&g_ctx.settings);
 
-    /* Copy settings to active params */
-    g_ctx.pull_time_ms   = g_ctx.settings.pull_time_ms;
-    g_ctx.release_time_ms = g_ctx.settings.release_time_ms;
-    g_ctx.min_amp_pct    = g_ctx.settings.min_amp_pct;
-    g_ctx.max_amp_pct    = g_ctx.settings.max_amp_pct;
+    /* Copy speed profile 1 params to active params */
+    g_ctx.pull_time_ms   = g_ctx.settings.speeds[0].pull_ms;
+    g_ctx.release_time_ms = g_ctx.settings.speeds[0].release_ms;
+    g_ctx.min_amp_pct    = g_ctx.settings.speeds[0].min_amp_pct;
+    g_ctx.max_amp_pct    = g_ctx.settings.speeds[0].max_amp_pct;
 
     /* --- GPIO --- */
     ESP_LOGI(TAG, "Initialising GPIO...");
@@ -395,6 +499,10 @@ void app_main(void)
     /* --- IR Remote --- */
     ESP_LOGI(TAG, "Initialising IR remote...");
     ESP_ERROR_CHECK(ir_remote_init(GPIO_IR_RECEIVER, g_ctx.ir_cmd_queue));
+
+    /* --- Buzzer --- */
+    ESP_LOGI(TAG, "Initialising Buzzer...");
+    ESP_ERROR_CHECK(buzzer_init(&g_ctx));
 
     /* --- WiFi SoftAP --- */
     ESP_LOGI(TAG, "Starting WiFi AP...");

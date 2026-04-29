@@ -61,7 +61,8 @@ static rmt_receive_config_t s_recv_cfg;
 /* --- Timing helper --- */
 static bool in_range(uint32_t value, uint32_t target, uint32_t tolerance)
 {
-    return (value >= (target - tolerance)) && (value <= (target + tolerance));
+    uint32_t lo = (target > tolerance) ? (target - tolerance) : 0;
+    return (value >= lo) && (value <= (target + tolerance));
 }
 
 /* --- RMT receive-done callback (ISR context) --- */

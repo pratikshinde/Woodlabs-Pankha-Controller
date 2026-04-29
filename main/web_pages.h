@@ -7,33 +7,19 @@
 #include "pankha_common.h"
 
 /**
- * Send the configuration dashboard page (chunked).
- * Shows stats, speed preview, mode switch button.
+ * Send the main Dashboard page (chunked).
+ * Shows status, speed selection, config access button.
  */
-void web_send_home_page(httpd_req_t *req, pankha_ctx_t *ctx);
+void web_send_dashboard_page(httpd_req_t *req, pankha_ctx_t *ctx);
 
 /**
- * Send the run-mode control page (chunked).
- * Shows speed selection buttons and current profile.
+ * Send the Test page (chunked).
+ * Test controls with AJAX-based progress polling.
  */
-void web_send_run_page(httpd_req_t *req, pankha_ctx_t *ctx);
+void web_send_test_page(httpd_req_t *req, pankha_ctx_t *ctx);
 
 /**
- * Send the waveform / test settings page (chunked).
- * Shows min/max amp, pull/release time, test controls.
+ * Send the Settings page (chunked). PIN-protected.
+ * Tabbed speed profile editor with per-speed min/max amp, pull/release time.
  */
-void web_send_waveform_page(httpd_req_t *req, pankha_ctx_t *ctx);
-
-/**
- * Send the speed profiles configuration page (chunked).
- */
-void web_send_speed_page(httpd_req_t *req, pankha_ctx_t *ctx);
-
-/**
- * Send a success confirmation page (chunked).
- * @param title   Page title
- * @param message Success message text
- * @param back_url URL for the "Back" button
- */
-void web_send_success_page(httpd_req_t *req, const char *title,
-                           const char *message, const char *back_url);
+void web_send_settings_page(httpd_req_t *req, pankha_ctx_t *ctx);

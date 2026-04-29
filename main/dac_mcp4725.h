@@ -5,6 +5,7 @@
 #pragma once
 
 #include "esp_err.h"
+#include <stdbool.h>
 #include <stdint.h>
 
 /**
@@ -23,3 +24,9 @@ esp_err_t dac_mcp4725_init(int sda_gpio, int scl_gpio, uint8_t i2c_addr);
  * @return ESP_OK on success
  */
 esp_err_t dac_mcp4725_set_voltage(uint16_t value);
+
+/**
+ * Check if the last I2C transmission failed.
+ * @return true if error detected, false otherwise.
+ */
+bool dac_mcp4725_has_error(void);

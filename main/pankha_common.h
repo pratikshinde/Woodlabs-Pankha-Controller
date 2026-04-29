@@ -20,6 +20,7 @@
 #define GPIO_I2C_SDA         21   /* MCP4725 I2C SDA */
 #define GPIO_I2C_SCL         22   /* MCP4725 I2C SCL */
 #define GPIO_LED_RELEASE     23   /* Release-phase LED indicator */
+#define GPIO_BUZZER          25   /* Passive buzzer feedback */
 
 #define MCP4725_I2C_ADDR     0x60
 #define MAX_DAC_VALUE        4095
@@ -27,6 +28,9 @@
 /* ======================== WAVEFORM CONSTANTS ======================== */
 #define LOG_CURVE_FACTOR     3.0f   /* Logarithmic pull curve sharpness */
 #define DECAY_RATE           10.0f  /* Exponential release decay rate */
+
+/* ======================== CONFIGURATION ======================== */
+#define CONFIG_PIN           "1234" /* PIN for web configuration access */
 
 /* ======================== EVENT GROUP BITS ======================== */
 #define WAVEFORM_RUN_BIT     (1 << 0)
@@ -43,6 +47,7 @@ typedef enum {
 typedef struct {
     uint32_t pull_ms;
     uint32_t release_ms;
+    float    min_amp_pct;
     float    max_amp_pct;
 } speed_profile_t;
 
@@ -96,6 +101,7 @@ typedef struct {
     SemaphoreHandle_t      mutex;
     EventGroupHandle_t     waveform_events;
     QueueHandle_t          ir_cmd_queue;       /* Queue of ir_command_t */
+    QueueHandle_t          buzzer_queue;       /* Queue of int (beep counts) */
 } pankha_ctx_t;
 
 /* ======================== DEFAULT SETTINGS ======================== */
@@ -108,19 +114,28 @@ static inline void pankha_settings_defaults(pankha_settings_t *s)
     s->release_time_ms = 1100;
 
     /* Speed Profile 1 */
-    s->speeds[0].pull_ms    = 500;
-    s->speeds[0].release_ms = 500;
+    s->speeds[0].pull_ms     = 500;
+    s->speeds[0].release_ms  = 500;
+    s->speeds[0].min_amp_pct = 18.0f;
     s->speeds[0].max_amp_pct = 45.0f;
 
     /* Speed Profile 2 */
-    s->speeds[1].pull_ms    = 500;
-    s->speeds[1].release_ms = 500;
+    s->speeds[1].pull_ms     = 500;
+    s->speeds[1].release_ms  = 500;
+    s->speeds[1].min_amp_pct = 18.0f;
     s->speeds[1].max_amp_pct = 45.0f;
 
     /* Speed Profile 3 */
-    s->speeds[2].pull_ms    = 500;
-    s->speeds[2].release_ms = 500;
+    s->speeds[2].pull_ms     = 500;
+    s->speeds[2].release_ms  = 500;
+    s->speeds[2].min_amp_pct = 18.0f;
     s->speeds[2].max_amp_pct = 45.0f;
 
     s->num_test_cycles = 5;
 }
+/* ======================== STATE MACHINE FUNCTIONS ======================== */
+/* These are implemented in main.c and centralize all hardware/software state changes */
+void enter_state_off(void);
+void enter_state_balance(void);
+void enter_state_running(void);
+void start_startup_sequence(void);

@@ -10,5 +10,6 @@ idf_component_register(
         "web_server.c"
         "web_pages.c"
         "dns_server.c"
+        "buzzer.c"
     INCLUDE_DIRS "."
 )
