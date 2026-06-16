@@ -10,8 +10,8 @@
 
 static const char *TAG = "BUZZER";
 
-#define BEEP_ON_MS  200
-#define BEEP_OFF_MS 200
+#define BEEP_ON_MS  80
+#define BEEP_OFF_MS 80
 
 static void buzzer_task(void *arg)
 {

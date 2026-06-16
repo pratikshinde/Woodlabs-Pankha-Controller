@@ -274,7 +274,7 @@ static void handle_ir_command(ir_command_t cmd)
             g_ctx.auto_off_start_us = esp_timer_get_time();
             ESP_LOGI(TAG, "IR: Auto-off timer set to %d hour(s)", g_ctx.auto_off_hours);
         }
-        buzzer_queue_beep(&g_ctx, g_ctx.auto_off_hours);
+        buzzer_queue_beep(&g_ctx, g_ctx.auto_off_hours / 3);
         xSemaphoreGive(g_ctx.mutex);
         break;
 
@@ -295,7 +295,7 @@ static void handle_ir_command(ir_command_t cmd)
                 ESP_LOGI(TAG, "IR: Auto-off timer set to %d hour(s)", g_ctx.auto_off_hours);
             }
         }
-        buzzer_queue_beep(&g_ctx, g_ctx.auto_off_hours);
+        buzzer_queue_beep(&g_ctx, g_ctx.auto_off_hours / 3);
         xSemaphoreGive(g_ctx.mutex);
         break;
 
