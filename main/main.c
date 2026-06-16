@@ -117,7 +117,9 @@ void enter_state_off(void)
     
     xSemaphoreTake(g_ctx.mutex, portMAX_DELAY);
     g_ctx.state = PANKHA_STATE_OFF;
-    uint16_t min_v = (uint16_t)(MAX_DAC_VALUE * g_ctx.min_amp_pct / 100.0f);
+    float min_amp = g_ctx.min_amp_pct;
+    if (min_amp > 0.0f && min_amp < CLUTCH_SAFE_MIN_PCT) min_amp = CLUTCH_SAFE_MIN_PCT;
+    uint16_t min_v = (uint16_t)(MAX_DAC_VALUE * min_amp / 100.0f);
     /* Cancel any active auto-off timer */
     g_ctx.auto_off_hours = 0;
     g_ctx.auto_off_start_us = 0;
@@ -164,7 +166,9 @@ void enter_state_balance(void)
 
     xSemaphoreTake(g_ctx.mutex, portMAX_DELAY);
     g_ctx.state = PANKHA_STATE_BALANCE;
-    uint16_t min_v = (uint16_t)(MAX_DAC_VALUE * g_ctx.min_amp_pct / 100.0f);
+    float min_amp = g_ctx.min_amp_pct;
+    if (min_amp > 0.0f && min_amp < CLUTCH_SAFE_MIN_PCT) min_amp = CLUTCH_SAFE_MIN_PCT;
+    uint16_t min_v = (uint16_t)(MAX_DAC_VALUE * min_amp / 100.0f);
     xSemaphoreGive(g_ctx.mutex);
 
     relay_set(true);
@@ -522,7 +526,9 @@ void app_main(void)
      */
     ESP_LOGI(TAG, "Initialization: Motor OFF, Clutch MIN (3s guard)...");
     relay_set(false);
-    uint16_t min_v = (uint16_t)(MAX_DAC_VALUE * g_ctx.min_amp_pct / 100.0f);
+    float min_amp = g_ctx.min_amp_pct;
+    if (min_amp > 0.0f && min_amp < CLUTCH_SAFE_MIN_PCT) min_amp = CLUTCH_SAFE_MIN_PCT;
+    uint16_t min_v = (uint16_t)(MAX_DAC_VALUE * min_amp / 100.0f);
     dac_mcp4725_set_voltage(min_v);
     vTaskDelay(pdMS_TO_TICKS(3000)); 
 

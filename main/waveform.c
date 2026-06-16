@@ -49,8 +49,16 @@ static void load_params(pankha_ctx_t *ctx, wf_params_t *p)
     xSemaphoreTake(ctx->mutex, portMAX_DELAY);
     p->pull_us    = ctx->pull_time_ms * 1000;
     p->release_us = ctx->release_time_ms * 1000;
-    p->min_v      = (uint16_t)(MAX_DAC_VALUE * ctx->min_amp_pct / 100.0f);
-    p->max_v      = (uint16_t)(MAX_DAC_VALUE * ctx->max_amp_pct / 100.0f);
+    
+    float min_amp = ctx->min_amp_pct;
+    float max_amp = ctx->max_amp_pct;
+
+    /* Safety Floor Clamping */
+    if (min_amp > 0.0f && min_amp < CLUTCH_SAFE_MIN_PCT) min_amp = CLUTCH_SAFE_MIN_PCT;
+    if (max_amp > 0.0f && max_amp < CLUTCH_SAFE_MIN_PCT) max_amp = CLUTCH_SAFE_MIN_PCT;
+
+    p->min_v      = (uint16_t)(MAX_DAC_VALUE * min_amp / 100.0f);
+    p->max_v      = (uint16_t)(MAX_DAC_VALUE * max_amp / 100.0f);
     xSemaphoreGive(ctx->mutex);
 }
 

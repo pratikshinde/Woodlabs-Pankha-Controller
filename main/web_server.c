@@ -317,6 +317,10 @@ static esp_err_t handle_savesettings(httpd_req_t *req)
             break;
         }
 
+        /* Safety Floor Clamping */
+        if (mina > 0.0f && mina < CLUTCH_SAFE_MIN_PCT) mina = CLUTCH_SAFE_MIN_PCT;
+        if (maxa > 0.0f && maxa < CLUTCH_SAFE_MIN_PCT) maxa = CLUTCH_SAFE_MIN_PCT;
+
         s_ctx->settings.speeds[i].pull_ms     = pull;
         s_ctx->settings.speeds[i].release_ms  = rel;
         s_ctx->settings.speeds[i].min_amp_pct = mina;
@@ -497,6 +501,10 @@ static esp_err_t handle_setamplitude(httpd_req_t *req)
         httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "Invalid amplitude values");
         return ESP_FAIL;
     }
+
+    /* Safety Floor Clamping */
+    if (mina > 0.0f && mina < CLUTCH_SAFE_MIN_PCT) mina = CLUTCH_SAFE_MIN_PCT;
+    if (maxa > 0.0f && maxa < CLUTCH_SAFE_MIN_PCT) maxa = CLUTCH_SAFE_MIN_PCT;
 
     xSemaphoreTake(s_ctx->mutex, portMAX_DELAY);
     s_ctx->min_amp_pct = mina;

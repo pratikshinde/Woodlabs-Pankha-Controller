@@ -28,6 +28,7 @@
 /* ======================== WAVEFORM CONSTANTS ======================== */
 #define LOG_CURVE_FACTOR     3.0f   /* Logarithmic pull curve sharpness */
 #define DECAY_RATE           10.0f  /* Exponential release decay rate */
+#define CLUTCH_SAFE_MIN_PCT  5.0f   /* Safety floor to prevent MOSFET burn-out */
 
 /* ======================== CONFIGURATION ======================== */
 #define CONFIG_PIN           "1234" /* PIN for web configuration access */

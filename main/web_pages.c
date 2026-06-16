@@ -316,7 +316,7 @@ void web_send_settings_page(httpd_req_t *req, pankha_ctx_t *ctx)
     /* Min Amplitude */
     snprintf(buf, sizeof(buf),
         "<div class='fg'><label>Min Amplitude</label><div class='iw'>"
-        "<input type='number' step='0.1' min='0' max='100' id='t_min' value='%.1f'>"
+        "<input type='number' step='0.1' min='5' max='100' id='t_min' value='%.1f'>"
         "<span class='suffix'>%%</span></div></div>",
         sp[0].min_amp_pct);
     httpd_resp_sendstr_chunk(req, buf);
@@ -324,7 +324,7 @@ void web_send_settings_page(httpd_req_t *req, pankha_ctx_t *ctx)
     /* Max Amplitude */
     snprintf(buf, sizeof(buf),
         "<div class='fg'><label>Max Amplitude</label><div class='iw'>"
-        "<input type='number' step='0.1' min='0' max='100' id='t_max' value='%.1f'>"
+        "<input type='number' step='0.1' min='5' max='100' id='t_max' value='%.1f'>"
         "<span class='suffix'>%%</span></div></div>",
         sp[0].max_amp_pct);
     httpd_resp_sendstr_chunk(req, buf);
@@ -409,14 +409,14 @@ void web_send_settings_page(httpd_req_t *req, pankha_ctx_t *ctx)
 
         snprintf(buf, sizeof(buf),
             "<div class='fg'><label>Min Amplitude</label><div class='iw'>"
-            "<input type='number' step='0.1' min='0' max='100' id='%s_min' value='%.1f'>"
+            "<input type='number' step='0.1' min='5' max='100' id='%s_min' value='%.1f'>"
             "<span class='suffix'>%%</span></div></div>",
             pfx[i], sp[i].min_amp_pct);
         httpd_resp_sendstr_chunk(req, buf);
 
         snprintf(buf, sizeof(buf),
             "<div class='fg'><label>Max Amplitude</label><div class='iw'>"
-            "<input type='number' step='0.1' min='0' max='100' id='%s_max' value='%.1f'>"
+            "<input type='number' step='0.1' min='5' max='100' id='%s_max' value='%.1f'>"
             "<span class='suffix'>%%</span></div></div>",
             pfx[i], sp[i].max_amp_pct);
         httpd_resp_sendstr_chunk(req, buf);
@@ -512,7 +512,7 @@ void web_send_settings_page(httpd_req_t *req, pankha_ctx_t *ctx)
         "function saveAmplitude(){"
         "  var mn=parseFloat(document.getElementById('t_min').value);"
         "  var mx=parseFloat(document.getElementById('t_max').value);"
-        "  if(isNaN(mn)||isNaN(mx)||mn<0||mx>100||mx<=mn){"
+        "  if(isNaN(mn)||isNaN(mx)||mn<5||mx>100||mx<=mn){"
         "    toast('Invalid: max must be > min',0);return;}"
         "  var btn=document.getElementById('ampSaveBtn');"
         "  btn.disabled=true;"
