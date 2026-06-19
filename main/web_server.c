@@ -450,19 +450,54 @@ static esp_err_t handle_testnow(httpd_req_t *req)
         return ESP_FAIL;
     }
 
-    /* Get cycle count from query string */
+    /* Parse all test parameters from query string */
     int cycles = 5;
-    char qstr[32], val[8];
-    if (httpd_req_get_url_query_str(req, qstr, sizeof(qstr)) == ESP_OK &&
-        httpd_query_key_value(qstr, "cycles", val, sizeof(val)) == ESP_OK) {
-        cycles = atoi(val);
-        if (cycles < 1) cycles = 1;
-        if (cycles > 20) cycles = 20;
+    float t_min = -1.0f, t_max = -1.0f;
+    int t_pull = -1, t_rel = -1;
+
+    char qstr[128], val[16];
+    if (httpd_req_get_url_query_str(req, qstr, sizeof(qstr)) == ESP_OK) {
+        if (httpd_query_key_value(qstr, "cycles", val, sizeof(val)) == ESP_OK) {
+            cycles = atoi(val);
+            if (cycles < 1) cycles = 1;
+            if (cycles > 20) cycles = 20;
+        }
+        if (httpd_query_key_value(qstr, "pull", val, sizeof(val)) == ESP_OK) {
+            t_pull = atoi(val);
+            if (t_pull < 10) t_pull = 10;
+            if (t_pull > 5000) t_pull = 5000;
+        }
+        if (httpd_query_key_value(qstr, "rel", val, sizeof(val)) == ESP_OK) {
+            t_rel = atoi(val);
+            if (t_rel < 10) t_rel = 10;
+            if (t_rel > 5000) t_rel = 5000;
+        }
+        if (httpd_query_key_value(qstr, "min", val, sizeof(val)) == ESP_OK) {
+            t_min = strtof(val, NULL);
+        }
+        if (httpd_query_key_value(qstr, "max", val, sizeof(val)) == ESP_OK) {
+            t_max = strtof(val, NULL);
+        }
     }
 
-    /* Update saved cycle count */
+    /* Apply test parameters to active waveform context */
     xSemaphoreTake(s_ctx->mutex, portMAX_DELAY);
     s_ctx->settings.num_test_cycles = cycles;
+
+    if (t_pull > 0)   s_ctx->pull_time_ms   = (uint32_t)t_pull;
+    if (t_rel > 0)    s_ctx->release_time_ms = (uint32_t)t_rel;
+    if (t_min >= 0.0f) {
+        if (t_min > 0.0f && t_min < CLUTCH_SAFE_MIN_PCT) t_min = CLUTCH_SAFE_MIN_PCT;
+        s_ctx->min_amp_pct = t_min;
+    }
+    if (t_max >= 0.0f) {
+        if (t_max > 0.0f && t_max < CLUTCH_SAFE_MIN_PCT) t_max = CLUTCH_SAFE_MIN_PCT;
+        s_ctx->max_amp_pct = t_max;
+    }
+
+    ESP_LOGI(TAG, "Test params: pull=%lums rel=%lums min=%.1f%% max=%.1f%% cycles=%d",
+             (unsigned long)s_ctx->pull_time_ms, (unsigned long)s_ctx->release_time_ms,
+             s_ctx->min_amp_pct, s_ctx->max_amp_pct, cycles);
     xSemaphoreGive(s_ctx->mutex);
 
     /* Spawn test in a separate task so HTTP response isn't blocked */

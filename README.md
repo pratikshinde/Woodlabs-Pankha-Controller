@@ -8,6 +8,7 @@ An ESP-IDF (v5.5.1) implementation of the TVM Pankha Controller featuring an asy
 - **MOSFET Safety Clamping:** Enforces a minimum safety floor limit of `5.0%` for DAC outputs to protect driver MOSFETs from overheating/burn-out during low duty cycles.
 - **Captive Portal & DNS Redirection:** Automatic redirection to the device setup portal (`http://192.168.4.1`) when connected to the controller's Access Point.
 - **Web OTA updates:** Supports uploading new firmware `.bin` files directly through the Settings page with real-time progress bar feedback.
+- **Accurate Test Cycles:** Form parameters from the Web UI's Test tab (pull, release, min, and max amplitudes) are strictly applied to the waveform during test mode.
 
 ---
 
